@@ -7,44 +7,58 @@
 <meta name="description" content="Portafolio de James Deyvi Goñe Lozano: Game Developer y programador C# especializado en arquitecturas escalables, Game Design y UI en Unity.">
 <meta name="author" content="James Deyvi Goñe Lozano">
 <meta property="og:title" content="James Goñe · Game Developer">
-<meta property="og:description" content="Programando sistemas escalables y diseñando experiencias interactivas.">
+<meta property="og:description" content="Los buenos juegos no surgen al azar. Arquitectura C#, Game Design y UI como un solo sistema.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#080B11">
+<meta name="theme-color" content="#09090B">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
+<!-- ═══════════════════ HEADER ═══════════════════ -->
 <header class="site-header" id="header">
-  <div class="container header__inner">
+  <div class="header__inner">
     <a class="brand" href="#inicio" aria-label="James Goñe, inicio">
-      <span class="brand__mark" aria-hidden="true">JG</span>
-      <span class="brand__text">
-        <strong>James Goñe</strong>
-        <small>Game Developer</small>
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M3 3h38v38H3z" opacity=".32"/>
+          <path d="M3 3l38 38" opacity=".12"/>
+          <text x="22" y="26.5" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" letter-spacing="1.2" stroke-width=".9">JG</text>
+        </svg>
       </span>
+      <span class="brand__name">JAMES GOÑE</span>
+      <span class="brand__role">GAME DEVELOPER · C#</span>
     </a>
-
-    <nav class="nav" id="nav" aria-label="Navegación principal">
-      <ul class="nav__list">
-        <li><a class="nav__link is-active" href="#inicio">Inicio</a></li>
-        <li><a class="nav__link" href="#habilidades">Habilidades</a></li>
-        <li><a class="nav__link" href="#proyectos">Proyectos</a></li>
-        <li><a class="nav__link" href="#contacto">Contacto</a></li>
-      </ul>
-      <a class="btn btn--sm btn--ghost nav__cta" href="https://github.com/ChemsLGDesu" target="_blank" rel="noopener noreferrer">
-        GitHub <span aria-hidden="true">↗</span>
-      </a>
-    </nav>
 
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
       <span></span><span></span><span></span>
     </button>
+
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--drop">
+          <a class="nav__link" href="#habilidades" data-spy="habilidades">
+            <span class="nav__num">01</span> HABILIDADES <span class="nav__caret" aria-hidden="true">▾</span>
+          </a>
+          <div class="drop">
+            <p class="drop__label">ÁREAS TÉCNICAS</p>
+            <a class="drop__link" href="#skill-csharp"><span class="drop__num" style="--c:var(--c1)">01</span><span class="drop__name">C# estructurado</span><span class="drop__tool">C# / .NET</span></a>
+            <a class="drop__link" href="#skill-opengl"><span class="drop__num" style="--c:var(--c2)">02</span><span class="drop__name">Fundamentos gráficos</span><span class="drop__tool">C++ / OpenGL</span></a>
+            <a class="drop__link" href="#skill-unity"><span class="drop__num" style="--c:var(--c3)">03</span><span class="drop__name">Unity</span><span class="drop__tool">Unity / UGS</span></a>
+            <a class="drop__link" href="#skill-unreal"><span class="drop__num" style="--c:var(--c4)">04</span><span class="drop__name">Unreal Engine 5</span><span class="drop__tool">UE5 / Blueprints</span></a>
+            <a class="drop__link" href="#skill-gamedesign"><span class="drop__num" style="--c:var(--c5)">05</span><span class="drop__name">Game Design</span><span class="drop__tool">Sistemas / Mecánicas</span></a>
+            <a class="drop__link" href="#skill-uiux"><span class="drop__num" style="--c:var(--c6)">06</span><span class="drop__name">UI / UX</span><span class="drop__tool">UI Toolkit</span></a>
+          </div>
+        </li>
+        <li><a class="nav__link" href="#proyectos" data-spy="proyectos"><span class="nav__num">02</span> PROYECTOS</a></li>
+        <li><a class="nav__link" href="#filosofia" data-spy="filosofia"><span class="nav__num">03</span> FILOSOFÍA</a></li>
+        <li><a class="nav__link" href="#perfil" data-spy="perfil"><span class="nav__num">04</span> SOBRE MÍ</a></li>
+      </ul>
+      <a class="nav__cta" href="#contacto"><span class="nav__dot" aria-hidden="true"></span> CONTACTO DIRECTO</a>
+    </nav>
   </div>
 </header>
 
@@ -52,348 +66,387 @@
 
   <!-- ═══════════════════ HERO ═══════════════════ -->
   <section class="hero" id="inicio">
-    <div class="hero__bg" aria-hidden="true"></div>
+    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
 
     <div class="container hero__inner">
-      <div>
-        <p class="eyebrow reveal">
-          <span class="status-dot" aria-hidden="true"></span>
-          Disponible para proyectos
-        </p>
+      <p class="eyebrow hero__eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>GAME DEVELOPER · PROGRAMADOR C# · GAME &amp; UI DESIGNER</p>
 
-        <h1 class="hero__title reveal">
-          Programando <span class="accent">sistemas escalables</span> y diseñando experiencias interactivas.
-        </h1>
+      <h1 class="hero__title">Los buenos juegos no surgen <span class="accent">al azar.</span></h1>
 
-        <p class="hero__lead reveal">
-          Game Developer especializado en <strong>C#</strong>, patrones de diseño en Unity y Game Design.
-          Construyo código versátil, arquitecturas que crecen e interfaces que se entienden sin manual.
-        </p>
+      <p class="hero__lead">Surgen cuando la arquitectura de código escalable, el Game Design y una interfaz limpia trabajan como un solo sistema.</p>
 
-        <div class="hero__actions reveal">
-          <a class="btn btn--primary" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
-          <a class="btn btn--ghost" href="#contacto">Contactar</a>
-        </div>
+      <p class="hero__spec">UNITY · UNREAL ENGINE 5 · C# MODULAR · UI TOOLKIT · OPENGL / FREEGLUT</p>
 
-        <ul class="hero__stack reveal" aria-label="Tecnologías principales">
-          <li>C#</li>
-          <li>Unity</li>
-          <li>Unreal Engine 5</li>
-          <li>UI Toolkit</li>
-          <li>UGS</li>
-        </ul>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#proyectos">EXPLORAR PROYECTOS <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--underline" href="#filosofia">DESCUBRIR EL PROCESO <span aria-hidden="true">↓</span></a>
       </div>
+    </div>
 
-      <div class="hero__panel reveal">
-        <div class="codecard">
-          <div class="codecard__bar">
-            <span class="codecard__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="codecard__file">PlayerState.cs</span>
-            <span class="codecard__tab">C#</span>
-          </div>
-          <pre class="code" aria-label="Fragmento de código C#"><code><span class="tok-key">public class</span> <span class="tok-type">PlayerState</span> : <span class="tok-type">MonoBehaviour</span>
-{
-    <span class="tok-attr">[SerializeField]</span> <span class="tok-key">private</span> <span class="tok-type">StateMachine</span> _fsm;
-
-    <span class="tok-key">void</span> <span class="tok-fn">Awake</span>() =&gt; _fsm = <span class="tok-key">new</span> <span class="tok-type">StateMachine</span>(
-        <span class="tok-key">new</span> <span class="tok-type">IdleState</span>(<span class="tok-key">this</span>),
-        <span class="tok-key">new</span> <span class="tok-type">MoveState</span>(<span class="tok-key">this</span>),
-        <span class="tok-key">new</span> <span class="tok-type">DashState</span>(<span class="tok-key">this</span>));
-
-    <span class="tok-key">void</span> <span class="tok-fn">Update</span>() =&gt; _fsm.<span class="tok-fn">Tick</span>(Time.deltaTime);
-}</code></pre>
-          <div class="codecard__footer">
-            <span class="codecard__status"><i aria-hidden="true"></i> compilado</span>
-            <span>arquitectura · fsm modular</span>
-          </div>
+    <div class="route" aria-label="Progreso de ruta del portafolio">
+      <div class="container route__inner">
+        <div class="route__track">
+          <span class="route__line" aria-hidden="true"><span class="route__fill" id="routeFill"></span></span>
+          <span class="route__here" id="routeHere" aria-hidden="true">ESTÁS AQUÍ</span>
+          <ol class="route__nodes">
+            <li><a href="#inicio" data-station="inicio" aria-label="01 Inicio"><span class="node__dot" aria-hidden="true"></span><span class="node__num">01</span><span class="node__name">INICIO</span></a></li>
+            <li><a href="#habilidades" data-station="habilidades" aria-label="02 Habilidades"><span class="node__dot" aria-hidden="true"></span><span class="node__num">02</span><span class="node__name">HABILIDADES</span></a></li>
+            <li><a href="#proyectos" data-station="proyectos" aria-label="03 Proyectos"><span class="node__dot" aria-hidden="true"></span><span class="node__num">03</span><span class="node__name">PROYECTOS</span></a></li>
+            <li><a href="#filosofia" data-station="filosofia" aria-label="04 Filosofía"><span class="node__dot" aria-hidden="true"></span><span class="node__num">04</span><span class="node__name">FILOSOFÍA</span></a></li>
+            <li><a href="#perfil" data-station="perfil" aria-label="05 Perfil"><span class="node__dot" aria-hidden="true"></span><span class="node__num">05</span><span class="node__name">PERFIL</span></a></li>
+            <li><a href="#contacto" data-station="contacto" aria-label="06 Contacto"><span class="node__dot" aria-hidden="true"></span><span class="node__num">06</span><span class="node__name">CONTACTO</span></a></li>
+          </ol>
         </div>
+        <p class="route__coords">LIMA, PERÚ · PORTAFOLIO INTERACTIVO</p>
       </div>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <div class="ticker__group">
-        <span>C#</span><i>◆</i><span>Unity</span><i>◆</i><span>Unreal Engine 5</span><i>◆</i><span>Patrones de diseño</span><i>◆</i><span>UI Toolkit</span><i>◆</i><span>UGS</span><i>◆</i><span>Game Design</span><i>◆</i><span>OpenGL</span><i>◆</i>
+  <!-- ═══════════════════ MANIFIESTO + MARQUEE ═══════════════════ -->
+  <section class="manifesto" id="manifiesto">
+    <div class="container manifesto__inner">
+      <p class="eyebrow reveal">MANIFIESTO</p>
+      <h2 class="manifesto__title reveal">Diferente. <span class="accent">A propósito.</span></h2>
+      <p class="manifesto__text reveal">Diseño sistemas modulares, uso ScriptableObjects como contrato entre diseño y código y escribo C# pensando en quien lo leerá después. La claridad del código y la claridad de la interfaz son la misma disciplina.</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>UNITY</span><i>·</i><span>UNREAL ENGINE 5</span><i>·</i><span>C#</span><i>·</i><span>UI TOOLKIT</span><i>·</i><span>UNITY GAMING SERVICES</span><i>·</i><span>SCRIPTABLEOBJECTS</span><i>·</i><span>OPENGL / FREEGLUT</span><i>·</i><span>OPENCODE &amp; MCP</span><i>·</i><span>GIT / GITHUB</span><i>·</i>
       </div>
-      <div class="ticker__group">
-        <span>C#</span><i>◆</i><span>Unity</span><i>◆</i><span>Unreal Engine 5</span><i>◆</i><span>Patrones de diseño</span><i>◆</i><span>UI Toolkit</span><i>◆</i><span>UGS</span><i>◆</i><span>Game Design</span><i>◆</i><span>OpenGL</span><i>◆</i>
+      <div class="marquee__group">
+        <span>UNITY</span><i>·</i><span>UNREAL ENGINE 5</span><i>·</i><span>C#</span><i>·</i><span>UI TOOLKIT</span><i>·</i><span>UNITY GAMING SERVICES</span><i>·</i><span>SCRIPTABLEOBJECTS</span><i>·</i><span>OPENGL / FREEGLUT</span><i>·</i><span>OPENCODE &amp; MCP</span><i>·</i><span>GIT / GITHUB</span><i>·</i>
       </div>
     </div>
   </div>
 
-  <!-- ═══════════════════ HABILIDADES ═══════════════════ -->
+  <!-- ═══════════════════ 01 HABILIDADES ═══════════════════ -->
   <section class="section" id="habilidades">
     <div class="container">
       <header class="section__head">
-        <p class="eyebrow reveal">01 — Stack</p>
-        <h2 class="section__title reveal">Habilidades</h2>
-        <p class="section__lead reveal">
-          Fundamentos de ingeniería aplicados al juego: código que se puede leer, cambiar y escalar,
-          sobre motores y herramientas que uso todos los días.
-        </p>
+        <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>01 — HABILIDADES</p>
+        <h2 class="section__title reveal">Código, motor y diseño <span class="accent">como un solo sistema.</span></h2>
+        <p class="section__lead reveal">Tres frentes de trabajo, seis áreas concretas. Cada una con su herramienta y su criterio de ingeniería.</p>
       </header>
 
       <div class="skills">
-        <article class="skill-card reveal">
-          <div class="skill-card__top">
-            <span class="skill-card__index">01</span>
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg>
-            </span>
-          </div>
+        <article class="skill reveal">
+          <span class="skill__index" style="--c:var(--c1)">01 / 03</span>
+          <span class="skill__wire" aria-hidden="true">
+            <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width=".8"><path d="M10 30l30-18 30 18-30 18z"/><path d="M10 30v30l30 18 30-18V30"/><path d="M70 30v30l30-18V12L70 30 40 48"/><path d="M100 12L70 30"/></svg>
+          </span>
           <h3>Programación y Arquitectura</h3>
-          <p>Patrones de diseño, estructuras de datos eficientes y bases modulares que aceptan cambios sin romperse.</p>
-          <ul class="tags">
-            <li>C#</li>
-            <li>Patrones de diseño</li>
-            <li>MCP en Unity</li>
-            <li>Estructuras de datos</li>
-            <li>C++</li>
-            <li>OpenGL / FreeGLUT</li>
+          <p>C# estructurado, ScriptableObjects y patrones de diseño para estructuras de datos que aceptan cambios sin romperse.</p>
+          <ul class="skill__areas">
+            <li class="skill__area" id="skill-csharp"><span class="area__num" style="--c:var(--c1)">01</span><span class="area__name">C# estructurado</span><span class="area__tool">C# / .NET</span></li>
+            <li class="skill__area" id="skill-opengl"><span class="area__num" style="--c:var(--c2)">02</span><span class="area__name">Fundamentos gráficos</span><span class="area__tool">C++ / OpenGL</span></li>
           </ul>
+          <ul class="tags"><li>ScriptableObjects</li><li>Patrones de diseño</li><li>Estructuras de datos</li><li>FreeGLUT</li></ul>
         </article>
 
-        <article class="skill-card reveal">
-          <div class="skill-card__top">
-            <span class="skill-card__index">02</span>
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
-            </span>
-          </div>
-          <h3>Motores y Herramientas</h3>
-          <p>Dominio del motor y un flujo de trabajo diario apoyado en agentes de IA para iterar más rápido sin perder control.</p>
-          <ul class="tags">
-            <li>Unity</li>
-            <li>Unreal Engine 5</li>
-            <li>Opencode</li>
-            <li>Agentes de IA</li>
-            <li>Git</li>
-            <li>GitHub Desktop</li>
+        <article class="skill reveal">
+          <span class="skill__index" style="--c:var(--c3)">02 / 03</span>
+          <span class="skill__wire" aria-hidden="true">
+            <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width=".8"><rect x="8" y="18" width="46" height="54"/><path d="M54 18l22-12 36 12v54L90 84 54 72z"/><path d="M54 18v54M90 84V30M8 18l22-12h36M30 6v54"/></svg>
+          </span>
+          <h3>Motores y Flujo con IA</h3>
+          <p>Unity y Unreal Engine 5 como base diaria, con agentes de IA integrados para iterar rápido sin perder control.</p>
+          <ul class="skill__areas">
+            <li class="skill__area" id="skill-unity"><span class="area__num" style="--c:var(--c3)">03</span><span class="area__name">Unity</span><span class="area__tool">Unity / UGS</span></li>
+            <li class="skill__area" id="skill-unreal"><span class="area__num" style="--c:var(--c4)">04</span><span class="area__name">Unreal Engine 5</span><span class="area__tool">UE5 / Blueprints</span></li>
           </ul>
+          <ul class="tags"><li>MCP Unity</li><li>OpenCode</li><li>Agentes de IA</li><li>Git / GitHub</li></ul>
         </article>
 
-        <article class="skill-card reveal">
-          <div class="skill-card__top">
-            <span class="skill-card__index">03</span>
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
-            </span>
-          </div>
-          <h3>Especialidades</h3>
-          <p>Diseño de mecánicas e interfaces: sistemas legibles, feedback claro y servicios en la nube bien integrados.</p>
-          <ul class="tags">
-            <li>Game Design</li>
-            <li>UI/UX</li>
-            <li>Unity UI Toolkit</li>
-            <li>Unity Gaming Services (UGS)</li>
+        <article class="skill reveal">
+          <span class="skill__index" style="--c:var(--c5)">03 / 03</span>
+          <span class="skill__wire" aria-hidden="true">
+            <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width=".8"><rect x="10" y="8" width="100" height="74"/><path d="M10 30h100M34 30v52M10 56h100"/><circle cx="70" cy="43" r="8"/><path d="M70 35v-5M70 56v-5M62 43h-5M83 43h-5"/></svg>
+          </span>
+          <h3>Game Design &amp; UI/UX</h3>
+          <p>Mecánicas y sistemas jugables, interfaces limpias con UI Toolkit y servicios online integrados con UGS.</p>
+          <ul class="skill__areas">
+            <li class="skill__area" id="skill-gamedesign"><span class="area__num" style="--c:var(--c5)">05</span><span class="area__name">Game Design</span><span class="area__tool">Sistemas / Mecánicas</span></li>
+            <li class="skill__area" id="skill-uiux"><span class="area__num" style="--c:var(--c6)">06</span><span class="area__name">UI / UX</span><span class="area__tool">UI Toolkit</span></li>
           </ul>
+          <ul class="tags"><li>Unity UI Toolkit</li><li>Cloud Save</li><li>Matchmaker</li><li>Accesibilidad</li></ul>
         </article>
-      </div>
-
-      <div class="principles reveal">
-        <div class="principle">
-          <span class="principle__icon" aria-hidden="true">↗</span>
-          <div><b>Arquitectura escalable</b><span>Sistemas que crecen sin reescribir el proyecto.</span></div>
-        </div>
-        <div class="principle">
-          <span class="principle__icon" aria-hidden="true">◇</span>
-          <div><b>Datos eficientes</b><span>La estructura correcta antes que la optimización tardía.</span></div>
-        </div>
-        <div class="principle">
-          <span class="principle__icon" aria-hidden="true">✦</span>
-          <div><b>Interfaces limpias</b><span>Menos fricción para el jugador, más claridad para el equipo.</span></div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════ PROYECTOS ═══════════════════ -->
-  <section class="section" id="proyectos">
+  <!-- ═══════════════════ 02 PROYECTOS ═══════════════════ -->
+  <section class="section section--projects" id="proyectos">
     <div class="container">
       <header class="section__head">
-        <p class="eyebrow reveal">02 — Trabajo</p>
-        <h2 class="section__title reveal">Proyectos</h2>
-        <p class="section__lead reveal">
-          Juegos y sistemas en los que he trabajado como programador, diseñador de juego y de interfaz.
-        </p>
+        <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>02 — PROYECTOS</p>
+        <h2 class="section__title reveal">Trabajo real, <span class="accent">decisiones visibles.</span></h2>
+        <p class="section__lead reveal">Seis proyectos entre diseño, programación y sistemas. La ficha técnica de cada uno queda a la vista.</p>
       </header>
 
       <div class="filters reveal" role="group" aria-label="Filtrar proyectos por estado">
-        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
-        <button class="filter" type="button" data-filter="done" aria-pressed="false">Completados</button>
-        <button class="filter" type="button" data-filter="wip" aria-pressed="false">En desarrollo</button>
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">TODOS <span class="filter__count">(6)</span></button>
+        <button class="filter" type="button" data-filter="done" aria-pressed="false">COMPLETADOS <span class="filter__count">(4)</span></button>
+        <button class="filter" type="button" data-filter="wip" aria-pressed="false">EN DESARROLLO <span class="filter__count">(2)</span></button>
       </div>
 
-      <div class="projects" id="projects">
+      <div class="projects__layout">
+        <aside class="projects__index" aria-label="Índice de proyectos">
+          <p class="projects__index-label">ÍNDICE</p>
+          <ol>
+            <li><a href="#project-01" data-project-index="project-01" style="--c:var(--c1)">01</a></li>
+            <li><a href="#project-02" data-project-index="project-02" style="--c:var(--c2)">02</a></li>
+            <li><a href="#project-03" data-project-index="project-03" style="--c:var(--c3)">03</a></li>
+            <li><a href="#project-04" data-project-index="project-04" style="--c:var(--c4)">04</a></li>
+            <li><a href="#project-05" data-project-index="project-05" style="--c:var(--c5)">05</a></li>
+            <li><a href="#project-06" data-project-index="project-06" style="--c:var(--c6)">06</a></li>
+          </ol>
+        </aside>
 
-        <!-- Reemplaza img/projects/placeholder.svg por la captura o GIF de cada proyecto -->
-        <article class="project reveal" data-status="done" style="--pa:#FF7AA2">
-          <div class="project__media">
-            <img src="img/projects/placeholder.svg" alt="Portada de The Angel of The Road" width="1200" height="675" loading="lazy">
-            <span class="project__art-num" aria-hidden="true">01</span>
-            <span class="project__badge project__badge--done">Completado</span>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span class="project__role">Game Designer &amp; UI Designer</span>
+        <div class="projects" id="projects">
+          <article class="project reveal" id="project-01" data-status="done" style="--pa:var(--c1)">
+            <div class="project__media">
+              <img src="img/projects/placeholder.svg" alt="Portada de The Angel of The Road" width="1200" height="675" loading="lazy">
+              <span class="project__num" aria-hidden="true">01</span>
+              <span class="project__badge project__badge--done">COMPLETADO</span>
             </div>
-            <h3 class="project__title">The Angel of The Road</h3>
-            <p class="project__text">Diseño de juego e interfaz: definición de mecánicas, flujo de pantallas y una UI coherente con la narrativa del proyecto.</p>
-            <ul class="tags tags--sm">
-              <li>Game Design</li><li>UI Design</li><li>Unity</li>
-            </ul>
-            <div class="project__actions">
-              <a class="btn btn--sm btn--primary" href="https://github.com/ChemsLGDesu/TheAngelOfTheRoad" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            <div class="project__body">
+              <h3 class="project__title">The Angel of The Road</h3>
+              <p class="project__text">Diseño de juego e interfaz: definición de mecánicas, flujo de pantallas y una UI que acompaña la narrativa sin competir con ella.</p>
+              <ul class="tags tags--sm"><li>Game Design</li><li>UI Design</li><li>Unity</li></ul>
             </div>
-          </div>
-        </article>
+            <dl class="project__specs">
+              <div><dt>ROL</dt><dd>Game Designer &amp; UI Designer</dd></div>
+              <div><dt>ESTADO</dt><dd class="is-done">Completado</dd></div>
+              <div><dt>ENLACE</dt><dd><a href="https://github.com/ChemsLGDesu/TheAngelOfTheRoad" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+            </dl>
+          </article>
 
-        <article class="project reveal" data-status="done" style="--pa:#56C8F0">
-          <div class="project__media">
-            <img src="img/projects/placeholder.svg" alt="Portada de Naval Warfare" width="1200" height="675" loading="lazy">
-            <span class="project__art-num" aria-hidden="true">02</span>
-            <span class="project__badge project__badge--done">Completado</span>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span class="project__role">Programador &amp; Game Developer</span>
+          <article class="project reveal" id="project-02" data-status="done" style="--pa:var(--c2)">
+            <div class="project__media">
+              <img src="img/projects/placeholder.svg" alt="Portada de Naval Warfare" width="1200" height="675" loading="lazy">
+              <span class="project__num" aria-hidden="true">02</span>
+              <span class="project__badge project__badge--done">COMPLETADO</span>
             </div>
-            <h3 class="project__title">Naval Warfare</h3>
-            <p class="project__text">Programación y desarrollo del juego: lógica jugable y sistemas construidos en Unity con C#.</p>
-            <ul class="tags tags--sm">
-              <li>Unity</li><li>C#</li><li>Gameplay</li>
-            </ul>
-            <div class="project__actions">
-              <a class="btn btn--sm btn--primary" href="https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            <div class="project__body">
+              <h3 class="project__title">Naval Warfare</h3>
+              <p class="project__text">Programación de los sistemas jugables en Unity con C#: lógica de gameplay y estructuras preparadas para crecer sin deuda técnica.</p>
+              <ul class="tags tags--sm"><li>Unity</li><li>C#</li><li>Gameplay</li></ul>
             </div>
-          </div>
-        </article>
+            <dl class="project__specs">
+              <div><dt>ROL</dt><dd>Programador &amp; Game Developer</dd></div>
+              <div><dt>ESTADO</dt><dd class="is-done">Completado</dd></div>
+              <div><dt>ENLACE</dt><dd><a href="https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+            </dl>
+          </article>
 
-        <article class="project reveal" data-status="wip" style="--pa:#A78BFA">
-          <div class="project__media">
-            <img src="img/projects/placeholder.svg" alt="Portada de RhythmPath" width="1200" height="675" loading="lazy">
-            <span class="project__art-num" aria-hidden="true">03</span>
-            <span class="project__badge project__badge--wip">En desarrollo</span>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span class="project__role">Creador</span>
+          <article class="project reveal" id="project-03" data-status="wip" style="--pa:var(--c3)">
+            <div class="project__media">
+              <img src="img/projects/placeholder.svg" alt="Portada de RhythmPath" width="1200" height="675" loading="lazy">
+              <span class="project__num" aria-hidden="true">03</span>
+              <span class="project__badge project__badge--wip">EN DESARROLLO</span>
             </div>
-            <h3 class="project__title">RhythmPath</h3>
-            <p class="project__text">Videojuego de ritmo musical actualmente en producción. Diseño y programación de los sistemas de juego.</p>
-            <ul class="tags tags--sm">
-              <li>Unity</li><li>C#</li><li>Game Design</li>
-            </ul>
-            <div class="project__actions">
-              <a class="btn btn--sm btn--primary" href="https://github.com/ChemsLGDesu/RhythmPath" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            <div class="project__body">
+              <h3 class="project__title">RhythmPath</h3>
+              <p class="project__text">Videojuego de ritmo en producción: diseño y programación de los sistemas de juego, con foco en el feedback y la claridad de la interfaz.</p>
+              <ul class="tags tags--sm"><li>Unity</li><li>C#</li><li>Game Design</li></ul>
             </div>
-          </div>
-        </article>
+            <dl class="project__specs">
+              <div><dt>ROL</dt><dd>Creador</dd></div>
+              <div><dt>ESTADO</dt><dd class="is-wip">En desarrollo</dd></div>
+              <div><dt>ENLACE</dt><dd><a href="https://github.com/ChemsLGDesu/RhythmPath" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+            </dl>
+          </article>
 
-        <article class="project reveal" data-status="done" style="--pa:#F6B85A">
-          <div class="project__media">
-            <img src="img/projects/placeholder.svg" alt="Portada de Operación Éxodo" width="1200" height="675" loading="lazy">
-            <span class="project__art-num" aria-hidden="true">04</span>
-            <span class="project__badge project__badge--done">Completado</span>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span class="project__role">Contribuidor / Game Developer</span>
+          <article class="project reveal" id="project-04" data-status="done" style="--pa:var(--c4)">
+            <div class="project__media">
+              <img src="img/projects/placeholder.svg" alt="Portada de Operación Éxodo" width="1200" height="675" loading="lazy">
+              <span class="project__num" aria-hidden="true">04</span>
+              <span class="project__badge project__badge--done">COMPLETADO</span>
             </div>
-            <h3 class="project__title">Operación Éxodo</h3>
-            <p class="project__text">Contribución como Game Developer: implementación de sistemas y soporte al equipo de desarrollo.</p>
-            <ul class="tags tags--sm">
-              <li>Unity</li><li>C#</li><li>Gameplay</li>
-            </ul>
-            <div class="project__actions">
-              <a class="btn btn--sm btn--primary" href="https://github.com/Diego27SEN/OPERACIONEXODO" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            <div class="project__body">
+              <h3 class="project__title">Operación Éxodo</h3>
+              <p class="project__text">Contribución como Game Developer: implementación de sistemas y soporte al equipo, con código modular y trabajo coordinado entre áreas.</p>
+              <ul class="tags tags--sm"><li>Unity</li><li>C#</li><li>Gameplay</li></ul>
             </div>
-          </div>
-        </article>
+            <dl class="project__specs">
+              <div><dt>ROL</dt><dd>Contribuidor / Game Developer</dd></div>
+              <div><dt>ESTADO</dt><dd class="is-done">Completado</dd></div>
+              <div><dt>ENLACE</dt><dd><a href="https://github.com/Diego27SEN/OPERACIONEXODO" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+            </dl>
+          </article>
 
-        <article class="project reveal" data-status="wip" style="--pa:#6EE7A8">
-          <div class="project__media">
-            <img src="img/projects/placeholder.svg" alt="Portada de Duelo de Gremios" width="1200" height="675" loading="lazy">
-            <span class="project__art-num" aria-hidden="true">05</span>
-            <span class="project__badge project__badge--wip">En desarrollo</span>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span class="project__role">Creador</span>
+          <article class="project reveal" id="project-05" data-status="wip" style="--pa:var(--c5)">
+            <div class="project__media">
+              <img src="img/projects/placeholder.svg" alt="Portada de Duelo de Gremios" width="1200" height="675" loading="lazy">
+              <span class="project__num" aria-hidden="true">05</span>
+              <span class="project__badge project__badge--wip">EN DESARROLLO</span>
+              <span class="project__private-badge">CÓDIGO PRIVADO / DEMO BAJO CONSULTA</span>
             </div>
-            <h3 class="project__title">Duelo de Gremios</h3>
-            <p class="project__text">RPG táctico 2D asíncrono. Arquitectura en Unity con servicios en la nube para guardado, emparejamiento e interfaz.</p>
-            <ul class="tags tags--sm">
-              <li>Unity</li><li>C#</li><li>UGS</li><li>Cloud Save</li><li>Matchmaker</li><li>UI Toolkit</li>
-            </ul>
-            <div class="project__actions">
-              <span class="private"><span aria-hidden="true">▣</span> Código privado</span>
+            <div class="project__body">
+              <h3 class="project__title">Duelo de Gremios</h3>
+              <p class="project__text">RPG táctico 2D asíncrono. Arquitectura en Unity con Cloud Save, Matchmaker y UI Toolkit para una experiencia consistente entre sesiones.</p>
+              <ul class="tags tags--sm"><li>Unity</li><li>UGS</li><li>Cloud Save</li><li>Matchmaker</li><li>UI Toolkit</li></ul>
             </div>
-          </div>
-        </article>
+            <dl class="project__specs">
+              <div><dt>ROL</dt><dd>Creador</dd></div>
+              <div><dt>ESTADO</dt><dd class="is-wip">En desarrollo</dd></div>
+              <div><dt>REPO</dt><dd class="is-private">▣ Código privado</dd></div>
+            </dl>
+          </article>
 
-        <article class="project reveal" data-status="done" style="--pa:#F87171">
-          <div class="project__media">
-            <img src="img/projects/placeholder.svg" alt="Portada de Aventura Narrativa Histórica" width="1200" height="675" loading="lazy">
-            <span class="project__art-num" aria-hidden="true">06</span>
-            <span class="project__badge project__badge--done">Completado</span>
-          </div>
-          <div class="project__body">
-            <div class="project__meta">
-              <span class="project__role">Game Designer &amp; UI Developer</span>
+          <article class="project reveal" id="project-06" data-status="done" style="--pa:var(--c6)">
+            <div class="project__media">
+              <img src="img/projects/placeholder.svg" alt="Portada de Aventura Narrativa Histórica" width="1200" height="675" loading="lazy">
+              <span class="project__num" aria-hidden="true">06</span>
+              <span class="project__badge project__badge--done">COMPLETADO</span>
+              <span class="project__private-badge">CÓDIGO PRIVADO / DEMO BAJO CONSULTA</span>
             </div>
-            <h3 class="project__title">Aventura Narrativa Histórica</h3>
-            <p class="project__text">Guerra del Pacífico. Sistemas de árboles de decisión mediante ScriptableObjects y una interfaz construida con UI Toolkit.</p>
-            <ul class="tags tags--sm">
-              <li>Unity</li><li>C#</li><li>ScriptableObjects</li><li>UI Toolkit</li>
-            </ul>
-            <div class="project__actions">
-              <span class="private"><span aria-hidden="true">▣</span> Código privado</span>
+            <div class="project__body">
+              <h3 class="project__title">Aventura Narrativa Histórica <span class="project__sub">(Guerra del Pacífico)</span></h3>
+              <p class="project__text">Guerra del Pacífico. Árboles de decisión con ScriptableObjects y una interfaz en UI Toolkit que ordena la narrativa y sus consecuencias.</p>
+              <ul class="tags tags--sm"><li>ScriptableObjects</li><li>Árboles de decisión</li><li>UI Toolkit</li></ul>
             </div>
-          </div>
-        </article>
-
+            <dl class="project__specs">
+              <div><dt>ROL</dt><dd>Game Designer &amp; UI Developer</dd></div>
+              <div><dt>ESTADO</dt><dd class="is-done">Completado</dd></div>
+              <div><dt>REPO</dt><dd class="is-private">▣ Código privado</dd></div>
+            </dl>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════ CONTACTO ═══════════════════ -->
+  <!-- ═══════════════════ 03 FILOSOFÍA ═══════════════════ -->
+  <section class="section section--philosophy" id="filosofia">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>03 — FILOSOFÍA</p>
+        <h2 class="section__title reveal">No solo código funcional. <span class="accent">Sistemas que escalan.</span></h2>
+        <p class="section__lead reveal">La arquitectura decide cuánto puede crecer un juego. El diseño decide si alguien quiere quedarse. Trabajo en los dos frentes al mismo tiempo.</p>
+      </header>
+
+      <div class="principles">
+        <article class="principle reveal">
+          <span class="principle__num" style="--c:var(--c1)">01</span>
+          <h3>Escalabilidad ante todo</h3>
+          <p>Módulos desacoplados, ScriptableObjects como contrato y una estructura que permite añadir contenido sin reescribir el núcleo.</p>
+        </article>
+        <article class="principle reveal">
+          <span class="principle__num" style="--c:var(--c4)">02</span>
+          <h3>Claridad en la UI</h3>
+          <p>Interfaces que se entienden sin manual: jerarquía visual, feedback inmediato y consistencia en cada estado de la pantalla.</p>
+        </article>
+        <article class="principle reveal">
+          <span class="principle__num" style="--c:var(--c3)">03</span>
+          <h3>Iteración orientada a mecánicas</h3>
+          <p>Prototipar, medir y ajustar. Cada decisión de diseño se valida jugando, no solo documentando.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 04 SOBRE MÍ / PERFIL ═══════════════════ -->
+  <section class="section section--profile" id="perfil">
+    <div class="container profile">
+      <div class="profile__intro">
+        <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>04 — SOBRE MÍ</p>
+        <h2 class="profile__name reveal">James Deyvi <span class="accent">Goñe Lozano.</span></h2>
+        <p class="profile__lead reveal">Game Developer, programador C# y diseñador de interfaces. Construyo desde Lima, Perú, sistemas que combinan ingeniería limpia, Game Design y una UI que no estorba.</p>
+        <ul class="profile__meta reveal">
+          <li><span>UBICACIÓN</span>Lima, Perú</li>
+          <li><span>ESPECIALIDAD</span>Game Dev · C# · Game &amp; UI Design</li>
+          <li><span>ARQUITECTURA</span>Modular &amp; Escalable</li>
+        </ul>
+        <a class="btn btn--underline reveal" href="mailto:jamesgonelozano@gmail.com">jamesgonelozano@gmail.com <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <aside class="ticket reveal" id="ticket" aria-label="Pase técnico de proyecto">
+        <div class="ticket__top">
+          <p class="ticket__brand">PROYECTO · 01</p>
+          <span class="ticket__badge"><span class="ticket__dot" aria-hidden="true"></span>DISPONIBLE</span>
+        </div>
+        <p class="ticket__route">TU IDEA <span aria-hidden="true">→</span> EN PRODUCCIÓN</p>
+        <dl class="ticket__rows">
+          <div><dt>UBICACIÓN</dt><dd>Lima, Perú</dd></div>
+          <div><dt>ESPECIALIDAD</dt><dd>Game Dev · C# · Game &amp; UI Design</dd></div>
+          <div><dt>ARQUITECTURA</dt><dd>Modular &amp; Escalable</dd></div>
+          <div><dt>CORREO</dt><dd><a href="mailto:jamesgonelozano@gmail.com">jamesgonelozano@gmail.com</a></dd></div>
+        </dl>
+        <div class="ticket__barcode" aria-hidden="true"></div>
+        <p class="ticket__foot">PASE TÉCNICO · NO TRANSFERIBLE · JG-2026</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 05 CONTACTO ═══════════════════ -->
   <section class="section section--contact" id="contacto">
     <div class="container">
-      <div class="contact reveal">
-        <div class="contact__main">
-          <p class="eyebrow">03 — Contacto</p>
-          <h2 class="contact__title">Hablemos de tu <span class="accent">próximo proyecto</span>.</h2>
-          <p class="contact__text">
-            ¿Un juego, un sistema o una interfaz que necesita orden? Escríbeme y te respondo
-            con una propuesta clara: alcance, decisiones técnicas y siguientes pasos.
-          </p>
-          <div class="contact__actions">
-            <a class="btn btn--primary" href="mailto:jamesgonelozano@gmail.com">Enviar correo <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="https://github.com/ChemsLGDesu" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="https://www.upwork.com/" target="_blank" rel="noopener noreferrer">Upwork <span aria-hidden="true">↗</span></a>
+      <div class="board reveal">
+        <header class="board__head">
+          <div>
+            <p class="board__eyebrow">ESTACIÓN FINAL · CONTACTO</p>
+            <h2 class="board__title">Hablemos de tu <span class="accent">próximo proyecto.</span></h2>
           </div>
-        </div>
+          <div class="board__status">
+            <span class="board__state"><span class="ticket__dot" aria-hidden="true"></span>ABIERTO A PROYECTOS Y COLABORACIONES</span>
+            <span class="board__clock"><span id="localClock">--:--:--</span> <small>LIMA, PE</small></span>
+          </div>
+        </header>
 
-        <dl class="contact__list">
-          <div class="contact__row">
-            <dt>Email</dt>
-            <dd><a href="mailto:jamesgonelozano@gmail.com">jamesgonelozano@gmail.com</a></dd>
+        <div class="board__grid">
+          <div class="contact-cards">
+            <article class="contact-card">
+              <p class="contact-card__label">CORREO</p>
+              <p class="contact-card__value">jamesgonelozano@gmail.com</p>
+              <div class="contact-card__actions">
+                <button class="btn btn--primary btn--sm" type="button" id="copyEmail" data-copy="jamesgonelozano@gmail.com">COPIAR CORREO</button>
+                <a class="btn btn--underline btn--sm" href="mailto:jamesgonelozano@gmail.com">ABRIR EN CORREO <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <p class="contact-card__label">GITHUB</p>
+              <p class="contact-card__value">github.com/ChemsLGDesu</p>
+              <div class="contact-card__actions">
+                <a class="btn btn--ghost btn--sm" href="https://github.com/ChemsLGDesu" target="_blank" rel="noopener noreferrer">VER PERFIL <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <p class="contact-card__label">UPWORK</p>
+              <p class="contact-card__value">Perfil freelance</p>
+              <div class="contact-card__actions">
+                <!-- TODO: Reemplazar con URL exacta de perfil Upwork -->
+                <a class="btn btn--ghost btn--sm" href="https://www.upwork.com/" target="_blank" rel="noopener noreferrer">ABRIR UPWORK <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
           </div>
-          <div class="contact__row">
-            <dt>GitHub</dt>
-            <dd><a href="https://github.com/ChemsLGDesu" target="_blank" rel="noopener noreferrer">github.com/ChemsLGDesu</a></dd>
-          </div>
-          <div class="contact__row">
-            <dt>Upwork</dt>
-            <dd><a href="https://www.upwork.com/" target="_blank" rel="noopener noreferrer">Perfil de Upwork</a></dd>
-          </div>
-          <div class="contact__row">
-            <dt>Enfoque</dt>
-            <dd>Game Development · C# · Unity · UI/UX</dd>
-          </div>
-        </dl>
+
+          <form class="contact-form" id="contactForm">
+            <fieldset class="contact-form__topics">
+              <legend>TEMA DEL MENSAJE</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="topic" value="Videojuego Unity / UE5" checked><span>Videojuego Unity / UE5</span></label>
+                <label class="pill"><input type="radio" name="topic" value="Programación C#"><span>Programación C#</span></label>
+                <label class="pill"><input type="radio" name="topic" value="Game Design / UI"><span>Game Design / UI</span></label>
+                <label class="pill"><input type="radio" name="topic" value="Colaboración"><span>Colaboración</span></label>
+              </div>
+            </fieldset>
+            <label class="field">NOMBRE
+              <input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required>
+            </label>
+            <label class="field">MENSAJE
+              <textarea name="message" rows="4" placeholder="Cuéntame del proyecto, el alcance y los plazos." required></textarea>
+            </label>
+            <button class="btn btn--primary" type="submit">PREPARAR MENSAJE <span aria-hidden="true">↗</span></button>
+            <p class="contact-form__note" id="formStatus" role="status">Se abrirá tu cliente de correo con el mensaje listo para enviar.</p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -403,21 +456,23 @@
 <footer class="site-footer">
   <div class="container footer__inner">
     <a class="brand brand--footer" href="#inicio" aria-label="Volver al inicio">
-      <span class="brand__mark" aria-hidden="true">JG</span>
-      <span class="brand__text">
-        <strong>James Goñe</strong>
-        <small>Game Developer</small>
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M3 3h38v38H3z" opacity=".32"/>
+          <text x="22" y="26.5" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" letter-spacing="1.2" stroke-width=".9">JG</text>
+        </svg>
       </span>
+      <span class="brand__name">JAMES GOÑE</span>
     </a>
-
     <nav class="footer__nav" aria-label="Navegación del pie">
-      <a href="#inicio">Inicio</a>
-      <a href="#habilidades">Habilidades</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#inicio">INICIO</a>
+      <a href="#habilidades">HABILIDADES</a>
+      <a href="#proyectos">PROYECTOS</a>
+      <a href="#filosofia">FILOSOFÍA</a>
+      <a href="#perfil">PERFIL</a>
+      <a href="#contacto">CONTACTO</a>
     </nav>
-
-    <p class="footer__copy">© <span id="year">2026</span> James Deyvi Goñe Lozano · Hecho a mano con HTML, CSS y JS.</p>
+    <p class="footer__copy">© <span id="year">2026</span> James Deyvi Goñe Lozano · HTML, CSS y JS a mano · Lima, Perú</p>
   </div>
 </footer>
 
