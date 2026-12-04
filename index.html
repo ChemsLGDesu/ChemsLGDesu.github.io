@@ -45,20 +45,6 @@
 <!-- ═══════════════════ HEADER ═══════════════════ -->
 <header class="site-header" id="header">
   <div class="header__inner">
-    <a class="brand" href="#inicio" aria-label="James Goñe, inicio">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.1">
-          <path d="M3 3h38v38H3z" opacity=".32"/>
-          <path d="M3 3l38 38" opacity=".12"/>
-          <text x="22" y="26.5" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" letter-spacing="1.2" stroke-width=".9">JG</text>
-        </svg>
-      </span>
-      <span class="brand__text">
-        <span class="brand__name">JAMES GOÑE</span>
-        <span class="brand__role">GAME DEVELOPER · C#</span>
-      </span>
-    </a>
-
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
       <span></span><span></span><span></span>
     </button>
@@ -67,7 +53,20 @@
       <ul class="nav__list">
         <li><a class="nav__link" href="#inicio" data-spy="inicio"><span class="nav__num">01</span>INICIO</a></li>
         <li><a class="nav__link" href="#habilidades" data-spy="habilidades"><span class="nav__num">02</span>HABILIDADES</a></li>
-        <li><a class="nav__link" href="#proyectos" data-spy="proyectos"><span class="nav__num">03</span>PROYECTOS</a></li>
+        <li class="nav__item nav__item--drop">
+          <button class="nav__link nav__link--drop" type="button" id="projectsToggle" data-spy="proyectos" aria-expanded="false" aria-haspopup="true" aria-controls="projectsMenu">
+            <span class="nav__num">03</span>PROYECTOS <span class="nav__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav__drop" id="projectsMenu" role="menu" aria-labelledby="projectsToggle">
+            <p class="nav__drop-head">SELECCIONA UN PROYECTO</p>
+            <a role="menuitem" href="#project-01" data-project="project-01"><span>01</span>The Angel of The Road</a>
+            <a role="menuitem" href="#project-02" data-project="project-02"><span>02</span>Naval Warfare</a>
+            <a role="menuitem" href="#project-03" data-project="project-03"><span>03</span>RhythmPath</a>
+            <a role="menuitem" href="#project-04" data-project="project-04"><span>04</span>Operación Éxodo</a>
+            <a role="menuitem" href="#project-05" data-project="project-05"><span>05</span>Duelo de Gremios</a>
+            <a role="menuitem" href="#project-06" data-project="project-06"><span>06</span>¿Y si...? Perú</a>
+          </div>
+        </li>
         <li><a class="nav__link" href="#arquitectura" data-spy="arquitectura"><span class="nav__num">04</span>ARQUITECTURA</a></li>
         <li><a class="nav__link" href="#contacto" data-spy="contacto"><span class="nav__num">05</span>CONTACTO</a></li>
       </ul>
@@ -81,8 +80,9 @@
 <main id="main">
 
   <!-- ═══════════════════ 01 · INICIO ═══════════════════ -->
-  <section class="hero" id="inicio" data-station="01" data-name="INICIO">
-    <div class="container hero__inner">
+  <section class="station station--hero" id="inicio" data-station="01" data-name="INICIO">
+    <div class="station__stage station__stage--hero">
+      <div class="station__side station__side--left">
 
       <!-- Tablero HUD split-flap -->
       <aside class="hud" id="hud" aria-label="Estado del recorrido">
@@ -111,6 +111,11 @@
           <a class="btn btn--ghost" href="#habilidades">INICIAR RECORRIDO <span aria-hidden="true">↓</span></a>
         </div>
       </div>
+      </div>
+
+      <div class="station__monument" aria-hidden="true">
+        <span class="monument__tag">MONUMENTO 01 · PUERTO DE ENTRADA</span>
+      </div>
 
       <div class="hero__foot">
         <span class="hero__est">EST 01 · INICIO</span>
@@ -120,16 +125,20 @@
   </section>
 
   <!-- ═══════════════════ 02 · HABILIDADES ═══════════════════ -->
-  <section class="scene" id="habilidades" data-station="02" data-name="HABILIDADES">
+  <section class="station station--skills" id="habilidades" data-station="02" data-name="HABILIDADES">
     <span class="scene__ghost" aria-hidden="true">02</span>
-    <div class="container">
-      <div class="panel">
+    <div class="station__stage station__stage--right">
+      <div class="station__monument" aria-hidden="true">
+        <span class="monument__tag">SISTEMA 02 · NÚCLEO DE HABILIDADES</span>
+      </div>
+      <div class="station__panel station__panel--right">
         <header class="scene__head">
           <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>ESTACIÓN 02 — HABILIDADES</p>
           <h2 class="scene__title reveal">Código, motor y diseño <span class="accent">como un solo sistema.</span></h2>
           <p class="scene__lead reveal">Tres frentes de trabajo, seis áreas concretas. Cada una con su herramienta y su criterio de ingeniería.</p>
         </header>
 
+        <div class="station__scroll">
         <div class="skills">
           <article class="skill reveal">
             <span class="skill__index" style="--c:var(--c1)">01 / 03</span>
@@ -173,15 +182,16 @@
             <ul class="tags"><li>Unity UI Toolkit</li><li>Cloud Save</li><li>Matchmaker</li><li>Accesibilidad</li></ul>
           </article>
         </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════════ 03 · PROYECTOS ═══════════════════ -->
-  <section class="scene scene--projects" id="proyectos" data-station="03" data-name="PROYECTOS">
+  <section class="station station--projects" id="proyectos" data-station="03" data-name="PROYECTOS">
     <span class="scene__ghost" aria-hidden="true">03</span>
-    <div class="container">
-      <div class="panel">
+    <div class="station__stage station__stage--projects">
+      <div class="station__panel station__panel--left projects-intro">
         <header class="scene__head">
           <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>ESTACIÓN 03 — PROYECTOS</p>
           <h2 class="scene__title reveal">Trabajo real, <span class="accent">decisiones visibles.</span></h2>
@@ -194,6 +204,22 @@
           <button class="filter" type="button" data-filter="wip" aria-pressed="false">EN DESARROLLO <span class="filter__count">(2)</span></button>
         </div>
 
+        <div class="project-index" aria-label="Ir a un proyecto">
+          <p class="project-index__label">SELECCIONA UN JUEGO</p>
+          <button type="button" data-project="project-01"><span>01</span>The Angel of The Road</button>
+          <button type="button" data-project="project-02"><span>02</span>Naval Warfare</button>
+          <button type="button" data-project="project-03"><span>03</span>RhythmPath</button>
+          <button type="button" data-project="project-04"><span>04</span>Operación Éxodo</button>
+          <button type="button" data-project="project-05"><span>05</span>Duelo de Gremios</button>
+          <button type="button" data-project="project-06"><span>06</span>¿Y si...? Perú</button>
+        </div>
+      </div>
+
+      <div class="projects-pane station__panel station__panel--right" id="projectsPane" tabindex="0" aria-label="Lista de proyectos, desplázate para ver los seis">
+        <div class="projects-pane__head">
+          <span>ARCHIVO DE PROYECTOS</span>
+          <span>06 TARJETAS</span>
+        </div>
         <div class="projects">
           <article class="project reveal" id="project-01" data-status="done" style="--pa:var(--c1)">
             <div class="project__media">
@@ -309,16 +335,17 @@
   </section>
 
   <!-- ═══════════════════ 04 · ARQUITECTURA ═══════════════════ -->
-  <section class="scene scene--arch" id="arquitectura" data-station="04" data-name="ARQUITECTURA">
+  <section class="station station--arch" id="arquitectura" data-station="04" data-name="ARQUITECTURA">
     <span class="scene__ghost" aria-hidden="true">04</span>
-    <div class="container">
-      <div class="panel">
+    <div class="station__stage station__stage--arch">
+      <div class="station__panel station__panel--left">
         <header class="scene__head">
           <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>ESTACIÓN 04 — ARQUITECTURA</p>
           <h2 class="scene__title reveal">No solo código funcional. <span class="accent">Sistemas que escalan.</span></h2>
           <p class="scene__lead reveal">La arquitectura decide cuánto puede crecer un juego. El diseño decide si alguien quiere quedarse. Trabajo en los dos frentes al mismo tiempo.</p>
         </header>
 
+        <div class="station__scroll">
         <div class="principles">
           <article class="principle reveal">
             <span class="principle__num" style="--c:var(--c1)">01</span>
@@ -366,15 +393,23 @@
             <p class="ticket__foot">PASE TÉCNICO · NO TRANSFERIBLE · JG-2026</p>
           </aside>
         </div>
+        </div>
+      </div>
+      <div class="station__monument" aria-hidden="true">
+        <span class="monument__tag">MONUMENTO 04 · NÚCLEO DE ARQUITECTURA</span>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════════ 05 · CONTACTO ═══════════════════ -->
-  <section class="scene scene--contact" id="contacto" data-station="05" data-name="CONTACTO">
+  <section class="station station--contact" id="contacto" data-station="05" data-name="CONTACTO">
     <span class="scene__ghost" aria-hidden="true">05</span>
-    <div class="container">
-      <div class="panel board">
+    <div class="station__stage station__stage--contact">
+      <div class="station__monument" aria-hidden="true">
+        <span class="monument__tag">FARO 05 · CONTACTO</span>
+      </div>
+      <div class="station__panel station__panel--right contact-panel">
+        <div class="board">
         <header class="board__head reveal">
           <div>
             <p class="board__eyebrow">ESTACIÓN FINAL · CONTACTO</p>
@@ -434,6 +469,29 @@
             <p class="contact-form__note" id="formStatus" role="status">Se abrirá tu cliente de correo con el mensaje listo para enviar.</p>
           </form>
         </div>
+
+        <footer class="site-footer site-footer--station">
+          <div class="container footer__inner">
+            <a class="brand brand--footer" href="#inicio" aria-label="Volver al inicio">
+              <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.1">
+                  <path d="M3 3h38v38H3z" opacity=".32"/>
+                  <text x="22" y="26.5" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" letter-spacing="1.2" stroke-width=".9">JG</text>
+                </svg>
+              </span>
+              <span class="brand__name">JAMES GOÑE</span>
+            </a>
+            <nav class="footer__nav" aria-label="Navegación del pie">
+              <a href="#inicio">INICIO</a>
+              <a href="#habilidades">HABILIDADES</a>
+              <a href="#proyectos">PROYECTOS</a>
+              <a href="#arquitectura">ARQUITECTURA</a>
+              <a href="#contacto">CONTACTO</a>
+            </nav>
+            <p class="footer__copy">© <span id="year">2026</span> James Deyvi Goñe Lozano · HTML, CSS y JS a mano · Lima, Perú</p>
+          </div>
+        </footer>
+        </div>
       </div>
     </div>
   </section>
@@ -458,28 +516,6 @@
     <span class="journey__coords">LIMA · PE</span>
   </div>
 </div>
-
-<footer class="site-footer">
-  <div class="container footer__inner">
-    <a class="brand brand--footer" href="#inicio" aria-label="Volver al inicio">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.1">
-          <path d="M3 3h38v38H3z" opacity=".32"/>
-          <text x="22" y="26.5" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" letter-spacing="1.2" stroke-width=".9">JG</text>
-        </svg>
-      </span>
-      <span class="brand__name">JAMES GOÑE</span>
-    </a>
-    <nav class="footer__nav" aria-label="Navegación del pie">
-      <a href="#inicio">INICIO</a>
-      <a href="#habilidades">HABILIDADES</a>
-      <a href="#proyectos">PROYECTOS</a>
-      <a href="#arquitectura">ARQUITECTURA</a>
-      <a href="#contacto">CONTACTO</a>
-    </nav>
-    <p class="footer__copy">© <span id="year">2026</span> James Deyvi Goñe Lozano · HTML, CSS y JS a mano · Lima, Perú</p>
-  </div>
-</footer>
 
 <script src="js/script.js"></script>
 </body>

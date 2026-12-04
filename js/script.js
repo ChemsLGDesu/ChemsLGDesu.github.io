@@ -26,6 +26,11 @@
     .map(id => document.getElementById(id))
     .filter(Boolean);
 
+  const projectsToggle = document.getElementById('projectsToggle');
+  const projectsMenu = document.getElementById('projectsMenu');
+  const projectsDrop = projectsToggle ? projectsToggle.closest('.nav__item--drop') : null;
+  const projectsPane = document.getElementById('projectsPane');
+
   let activeIndex = 0;
   let anchorsCache = [];
 
@@ -62,25 +67,23 @@
   /* ── Medición de anclas ──────────────────────────────── */
 
   function measureAnchors() {
-    const vh = window.innerHeight;
-    anchorsCache = stationEls.map((el, i) => {
-      if (i === 0) return 0;
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      return Math.max(1, top - vh * 0.45);
+    anchorsCache = stationEls.map(el => {
+      const rect = el.getBoundingClientRect();
+      return Math.max(0, rect.top + window.scrollY);
     });
   }
 
   function journeyProgress() {
     if (anchorsCache.length < 2) return 0;
     const y = window.scrollY;
-    if (y <= anchorsCache[0]) return 0;
-    for (let i = 0; i < anchorsCache.length - 1; i += 1) {
-      if (y < anchorsCache[i + 1]) {
-        const span = Math.max(1, anchorsCache[i + 1] - anchorsCache[i]);
-        return (i + (y - anchorsCache[i]) / span) / (anchorsCache.length - 1);
-      }
-    }
-    return 1;
+    const first = anchorsCache[0];
+    const last = anchorsCache[anchorsCache.length - 1];
+    if (last <= first) return 0;
+    return Math.min(1, Math.max(0, (y - first) / (last - first)));
+  }
+
+  function stationFloatProgress() {
+    return journeyProgress() * (stationEls.length - 1);
   }
 
   /* ── Scrollspy + HUD + ruta ──────────────────────────── */
@@ -119,20 +122,19 @@
   function updateScrollUI() {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 10);
 
-    const marker = (header ? header.offsetHeight : 74) + window.innerHeight * 0.32;
-    let index = 0;
+    const p = journeyProgress();
+    const exact = p * (stationEls.length - 1);
+    const nearest = Math.round(exact);
+    const distance = Math.abs(exact - nearest) / Math.max(1, stationEls.length - 1);
+    const traveling = stationEls.length > 1 && distance > 0.045;
+
+    document.body.classList.toggle('is-traveling', traveling);
     stationEls.forEach((el, i) => {
-      if (el.getBoundingClientRect().top <= marker) index = i;
+      el.classList.toggle('is-active', i === nearest && !traveling);
     });
 
-    if (window.scrollY < 10) index = 0;
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      index = stationEls.length - 1;
-    }
+    setActiveStation(nearest);
 
-    setActiveStation(index);
-
-    const p = journeyProgress();
     if (routeFill) routeFill.style.width = (p * 100).toFixed(2) + '%';
     if (routeHere) routeHere.style.left = (p * 100).toFixed(2) + '%';
   }
@@ -234,23 +236,115 @@
   const filters = Array.from(document.querySelectorAll('.filter'));
   const projects = Array.from(document.querySelectorAll('.project'));
 
+  function setFilterState(value) {
+    filters.forEach(btn => {
+      const active = btn.dataset.filter === value;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    projects.forEach(project => {
+      const show = value === 'all' || project.dataset.status === value;
+      project.classList.toggle('is-hidden', !show);
+    });
+  }
+
   filters.forEach(button => {
     button.addEventListener('click', () => {
-      const value = button.dataset.filter;
+      setFilterState(button.dataset.filter);
+    });
+  });
 
-      filters.forEach(btn => {
-        const active = btn === button;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
+  /* ── Navegación a estación / proyecto ────────────────── */
+
+  function goToStation(index) {
+    const el = stationEls[index];
+    if (!el) return;
+    measureAnchors();
+    const top = anchorsCache[index] != null
+      ? anchorsCache[index]
+      : el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({
+      top: top,
+      behavior: reduceMotion.matches ? 'auto' : 'smooth'
+    });
+  }
+
+  function focusProject(id) {
+    const card = document.getElementById(id);
+    if (!card) return;
+
+    setFilterState('all');
+
+    const scroller = projectsPane ? projectsPane.querySelector('.projects') : null;
+    if (scroller) {
+      const top = card.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 10;
+      scroller.scrollTo({
+        top: Math.max(0, top),
+        behavior: reduceMotion.matches ? 'auto' : 'smooth'
       });
+    }
 
-      projects.forEach(project => {
-        const show = value === 'all' || project.dataset.status === value;
-        project.classList.toggle('is-hidden', !show);
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      card.scrollIntoView({
+        block: 'center',
+        behavior: reduceMotion.matches ? 'auto' : 'smooth'
       });
+    }
 
-      measureAnchors();
-      updateScrollUI();
+    card.classList.add('is-target');
+    card.setAttribute('tabindex', '-1');
+    card.focus({ preventScroll: true });
+    window.setTimeout(() => card.classList.remove('is-target'), 2600);
+  }
+
+  /* ── Menú desplegable de proyectos ───────────────────── */
+
+  function setProjectsMenu(open) {
+    if (!projectsDrop || !projectsToggle) return;
+    projectsDrop.classList.toggle('is-open', open);
+    projectsToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  if (projectsToggle && projectsDrop) {
+    projectsToggle.addEventListener('click', () => {
+      setProjectsMenu(!projectsDrop.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', event => {
+      if (!projectsDrop.contains(event.target)) setProjectsMenu(false);
+    });
+
+    projectsDrop.addEventListener('focusout', event => {
+      if (!projectsDrop.contains(event.relatedTarget)) setProjectsMenu(false);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && projectsDrop.classList.contains('is-open')) {
+        setProjectsMenu(false);
+        projectsToggle.focus();
+      }
+    });
+
+    if (projectsMenu) {
+      projectsMenu.querySelectorAll('a[data-project]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          const id = link.dataset.project;
+          link.blur();
+          setProjectsMenu(false);
+          setMenu(false);
+          goToStation(2);
+          window.setTimeout(() => focusProject(id), reduceMotion.matches ? 0 : 650);
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('.project-index [data-project]').forEach(button => {
+    button.addEventListener('click', () => {
+      goToStation(2);
+      window.setTimeout(() => focusProject(button.dataset.project), reduceMotion.matches ? 0 : 650);
     });
   });
 

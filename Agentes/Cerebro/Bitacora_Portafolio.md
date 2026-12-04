@@ -2,7 +2,7 @@
 
 **Última actualización:** 3 de diciembre de 2026
 **Ruta del proyecto:** `C:\Users\James\Videos\TECSUP\GitHubDesktop\ChemsLGDesu.github.io`
-**Estado general:** rediseño interactivo «recorrido 3D» completo en el árbol de trabajo, validado en navegador. Pendiente commit, push y despliegue en GitHub Pages.
+**Estado general:** ajustes finales de navegación y escena fija implementados y validados en navegador. Pendiente commit, push y despliegue en GitHub Pages.
 
 ---
 
@@ -13,7 +13,7 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 - **Stack:** HTML5 semántico + CSS3 + JavaScript vanilla. Sin frameworks ni CDN: el recorrido 3D se dibuja en Canvas 2D con proyección en perspectiva propia.
 - **Diseño:** experiencia de estudio de videojuegos: preloader «Partida.», HUD split-flap, túnel wireframe ámbar/cian controlado por scroll, paneles técnicos y portadas SVG animadas.
 - **Ruta de 5 estaciones:** `01 INICIO` → `02 HABILIDADES` → `03 PROYECTOS` → `04 ARQUITECTURA` → `05 CONTACTO`, sincronizada con la barra fija inferior.
-- **Briefs de referencia:** `Agentes/Promts/Pront para el Portafolio.md` (base), `Agentes/Promts/Diseño_Portafolio.md` (rediseño editorial del 3 dic 2026) y `Agentes/Promts/DiseñoVisual.md` (rediseño interactivo del 3 dic 2026).
+- **Brief de referencia vigente:** `Agentes/Promts/DiseñoFinal.md` (ajustes finales de navegación y escena fija, 3 dic 2026). Los briefs anteriores (`Pront para el Portafolio.md`, `Diseño_Portafolio.md`, `DiseñoVisual.md`) quedan documentados en la cronología.
 
 ---
 
@@ -77,6 +77,20 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 9. **Adaptación de altura:** en portátiles (≤900 px de alto) el hero se compacta para que el CTA principal quede sobre el pliegue; la descripción usa dos líneas con `span` en lugar de `<br>` para no perder el espacio al pasar a una sola línea en móvil.
 10. **Estado:** `index.html`, `css/style.css`, `js/script.js` y los 6 SVG nuevos están en el árbol de trabajo. **Sin commit ni push en esta sesión.**
 
+### 3 de diciembre de 2026 — Ajustes finales: header, dropdown y escena fija
+
+1. **Lectura del brief** `Agentes/Promts/DiseñoFinal.md` y revisión del estado real del recorrido 3D antes de tocar el código.
+2. **Header limpio:** se eliminó por completo el bloque de marca del encabezado (monograma `JG` + `JAMES GOÑE / GAME DEVELOPER • C#`). `01 INICIO` queda como enlace plano, sin flecha ni dropdown. La navegación y los botones de la derecha (`● DISPONIBLE`, `SALTAR VIAJE ↓`) se reequilibraron sobre el espacio liberado.
+3. **Dropdown de proyectos:** solo `03 PROYECTOS ▾` abre un menú con los nombres exactos `01 The Angel of The Road`, `02 Naval Warfare`, `03 RhythmPath`, `04 Operación Éxodo`, `05 Duelo de Gremios` y `06 ¿Y si...? Perú`. Funciona con hover en escritorio y con clic/teclado (`aria-expanded`, Escape, clic fuera) en todos los tamaños.
+4. **Navegación directa a proyecto:** al elegir una entrada del dropdown se viaja suavemente a la estación `03`, se activa el filtro `TODOS` y se resalta/enfoca la tarjeta correspondiente dentro del panel con scroll interno.
+5. **Escena fija 100vw × 100vh:** las cinco estaciones pasan a ser etapas de `100svh` con una capa `position: fixed` que ocupa el viewport. El scroll y la barra inferior controlan el avance; el canvas sigue dibujando el túnel wireframe detrás.
+6. **Fade de viaje:** cuando la distancia normalizada a la estación más cercana supera `0.045`, se ocultan todas las capas de contenido (incluido el header) y solo quedan la escena wireframe y la barra de progreso. Al llegar, el contenido vuelve a aparecer con transición.
+7. **Reparto alternado:** `01` texto/HUD a la izquierda y monumento a la derecha; `02` monumento a la izquierda y contenido a la derecha; `03` intro de proyectos a la izquierda y archivo con scroll interno a la derecha; `04` texto a la izquierda y monumento a la derecha; `05` monumento a la izquierda y tablero de contacto a la derecha.
+8. **Paneles oscuros eliminados:** se retiraron las grandes superficies centradas de habilidades, arquitectura y contacto. El texto flota sobre la escena con sombra de legibilidad; solo el archivo de proyectos conserva un panel translúcido para su scroll interno.
+9. **Proyectos y contacto:** el panel de proyectos muestra las 6 tarjetas en una columna con scroll propio y portadas visibles. El tablero de contacto reduce su fondo oscuro, mantiene tarjetas/enlaces reales y el footer se trasladó dentro de la estación `05` para que no tape el contenido al final del recorrido.
+10. **Responsive:** por debajo de `900px` las estaciones pasan a una columna, los monumentos se ocultan, el contenido usa el scroll de la propia etapa y se conserva `scrollWidth === clientWidth`.
+11. **Estado:** cambios en `index.html`, `css/style.css`, `js/script.js` y esta bitácora. **Sin commit ni push en esta sesión.**
+
 ---
 
 ## 4. Estado de los proyectos
@@ -138,6 +152,18 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 - Hero compactado en alturas ≤900 px: CTA y pie visibles sin solaparse con la barra de ruta.
 - Se retiraron los badges superpuestos (número de proyecto y aviso de código privado) para evitar colisiones con el arte de las portadas; el aviso de Duelo de Gremios se movió al texto de la tarjeta.
 
+### Verificación de los ajustes finales (3 dic 2026)
+
+- `node --check js/script.js` → **OK**.
+- Chrome DevTools Protocol (headless, `file://`), consola y excepciones capturadas: **0 errores** en escritorio y móvil.
+- Sin overflow horizontal: `scrollWidth === clientWidth` en **1440×805** (`1424/1424`), **1024×768** (`1024/1024`) y **390×844** (`390/390`).
+- En **1024×768** se añadió un ajuste intermedio (901–1060 px) para que el HUD del hero no quede bajo el header y el tablero de contacto use una sola columna legible.
+- Estaciones: `01` a `05` activan su etapa fija al llegar; en el punto medio entre estaciones `is-traveling` oculta todo el contenido y deja solo canvas + barra de ruta.
+- Dropdown: abre con `aria-expanded="true"` y `visibility: visible`; clic en `04 Operación Éxodo` lleva a `03`, deja el filtro en `TODOS`, resalta la tarjeta y desplaza el panel interno (`scrollTop ≈ 1885`).
+- Móvil: el menú abre el dropdown anidado y el clic en `05 Duelo de Gremios` centra la tarjeta dentro del scroll de la etapa.
+- Footer integrado en la estación `05`: no aparece superpuesto al final del scroll de página.
+- Enlaces internos `#project-01…06` y las 6 portadas SVG existen; los enlaces externos conservan `target="_blank" rel="noopener noreferrer"`.
+
 > Nota de Git: el commit `a34c8f1` ("Portafolio Creado", 5 nov 2026 15:42) contiene el sitio nuevo y ya está en `origin/Principal`. `main` sigue con el portafolio viejo (`93c45bf`).
 
 ---
@@ -168,19 +194,17 @@ ChemsLGDesu.github.io/
     ├── Cerebro/
     │   └── Bitacora_Portafolio.md   ← este archivo
     └── Promts/
-        ├── Pront para el Portafolio.md
-        ├── Diseño_Portafolio.md
-        └── DiseñoVisual.md
+        └── DiseñoFinal.md
 ```
 
 ---
 
 ## 7. Pendientes / por confirmar
 
-1. **Commit y push** del rediseño interactivo (hoy todo está sin commitear) y **desplegar con GitHub Actions** (ver sección 8).
+1. **Commit y push** de los ajustes finales (hoy todo está sin commitear) y **desplegar con GitHub Actions** (ver sección 8).
 2. **Capturas reales** de los proyectos: hoy hay 6 SVG animados únicos, listos para sustituirse por `.gif`/`.png` reales sin tocar el layout.
 3. Opcional: revisar textos de cada proyecto para que coincidan exactamente con el portafolio deseado.
-4. Opcional: cambiar `DiseñoVisual.md` por capturas o video del recorrido en la documentación.
+4. Opcional: añadir capturas o video del recorrido final a la documentación.
 
 ---
 
