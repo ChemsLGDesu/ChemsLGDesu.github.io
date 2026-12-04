@@ -48,6 +48,7 @@
       repo: 'https://github.com/ChemsLGDesu/TheAngelOfTheRoad',
       cover: 'img/projects/angel-of-the-road.svg',
       coverAlt: 'Portada de The Angel of The Road: carretera wireframe y HUD de velocidad',
+      logo: 'img/projects/Logotipo_TheAngelsOfTheRoad.webp',
       stack: ['Unity', 'Game Design', 'UI Design', 'Narrativa 2D'],
       concept: 'Juego 2D en el que un ángel guardián acompaña a Luna, una niña sonámbula, durante un trayecto nocturno. El jugador no controla a la niña: modifica el entorno para que llegue sana y salva, apartando obstáculos del camino y administrando un medidor de despertar que cambia el ritmo de la partida.',
       mechanics: [
@@ -69,6 +70,7 @@
       repo: 'https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF',
       cover: 'img/projects/naval-warfare.svg',
       coverAlt: 'Portada de Naval Warfare: radar sonar con barrido y silueta de flota',
+      logo: 'img/projects/Naval_Warfare.webp',
       stack: ['Unity', 'C#', 'Gameplay', 'Object Pooling'],
       concept: 'Combate naval 3D en Unity. El núcleo enfrenta al jugador con el cálculo de trayectorias de cañones y la lectura del movimiento de la flota, apoyándose en feedback visual y sonoro para que cada disparo se entienda.',
       mechanics: [
@@ -90,6 +92,7 @@
       repo: 'https://github.com/ChemsLGDesu/RhythmPath',
       cover: 'img/projects/rhythm-path.svg',
       coverAlt: 'Portada de RhythmPath: espectro musical, carriles de ritmo y pulsos por BPM',
+      logo: 'img/projects/RhythmPath.webp',
       stack: ['Unity 6', 'C#', 'Audio Sync', 'UGS', 'UI'],
       concept: 'Juego de ritmo arcade 2D en Unity 6 con cuatro carriles. La partida se construye alrededor de la sincronización precisa entre la música y las notas, usando el reloj de audio del motor como referencia para evitar que la lectura visual se desfase.',
       mechanics: [
@@ -111,6 +114,7 @@
       repo: 'https://github.com/Diego27SEN/OPERACIONEXODO',
       cover: 'img/projects/operacion-exodo.svg',
       coverAlt: 'Portada de Operación Éxodo: mapa táctico topográfico y rutas de extracción',
+      logo: 'img/projects/Operación_Éxodo.webp',
       stack: ['Unreal Engine 5', 'Blueprints', 'Gameplay', 'UI'],
       concept: 'Acción y supervivencia en 3D sobre Unreal Engine 5. El jugador opera en un entorno hostil, gestiona recursos y rescata supervivientes mientras mantiene el control de su estado físico.',
       mechanics: [
@@ -132,6 +136,7 @@
       repo: null,
       cover: 'img/projects/duelo-de-gremios.svg',
       coverAlt: 'Portada de Duelo de Gremios: tablero táctico isométrico con nodos y conexión cloud',
+      logo: 'img/projects/Duelo_De_Gremios.webp',
       stack: ['Unity', 'UGS', 'Cloud Save', 'Cloud Code', 'Matchmaking', 'UI Toolkit'],
       concept: 'RPG táctico 2D asíncrono con un duelo de piedra-papel-tijera entre Guerrero, Mago y Asesino. Las partidas se resuelven por turnos y la arquitectura está pensada para sostener el estado entre sesiones.',
       mechanics: [
@@ -153,6 +158,7 @@
       repo: 'https://github.com/juanperalta-wq/what-if',
       cover: 'img/projects/what-if-peru.svg',
       coverAlt: 'Portada de What If Perú: árbol de decisiones ramificado con conexiones luminosas',
+      logo: 'img/projects/Logotipo_WhatIfPeru.webp',
       stack: ['Unity', 'ScriptableObjects', 'UI Toolkit', 'Narrativa'],
       concept: 'Aventura narrativa histórica ambientada en la Guerra del Pacífico. El jugador toma decisiones en puntos clave y observa cómo se ramifica la historia; cada nodo abre o cierra caminos.',
       mechanics: [
@@ -168,6 +174,9 @@
 
   let activeIndex = 0;
   let anchorsCache = [];
+  let isProgrammaticTravel = false;
+  let targetStationIndex = null;
+  let travelTimer = 0;
 
   /* ── Split-flap ──────────────────────────────────────── */
 
@@ -221,6 +230,78 @@
     return journeyProgress() * (stationEls.length - 1);
   }
 
+  /* ── Navegación dirigida entre estaciones ───────────── */
+
+  function stationIndexFromHash(hash) {
+    const value = String(hash || '').replace(/^#\/?/, '');
+    if (!value || value.indexOf('/') !== -1) return null;
+    const index = stationEls.findIndex(el => el.id === value);
+    return index === -1 ? null : index;
+  }
+
+  function setStationHash(index) {
+    const el = stationEls[index];
+    if (!el) return;
+    const hash = '#/' + el.id;
+    if (window.location.hash === hash) return;
+    try {
+      window.history.replaceState(null, '', hash);
+    } catch (error) {
+      window.location.hash = hash;
+    }
+  }
+
+  function cancelProgrammaticTravel() {
+    isProgrammaticTravel = false;
+    targetStationIndex = null;
+    window.clearTimeout(travelTimer);
+    travelTimer = 0;
+  }
+
+  function completeProgrammaticTravel(force) {
+    if (!isProgrammaticTravel || targetStationIndex == null) return;
+    const index = targetStationIndex;
+    measureAnchors();
+    const top = anchorsCache[index];
+    if (!force && top != null && Math.abs(window.scrollY - top) > 4) return;
+    isProgrammaticTravel = false;
+    targetStationIndex = null;
+    window.clearTimeout(travelTimer);
+    travelTimer = 0;
+    setStationHash(index);
+    updateScrollUI();
+  }
+
+  function travelToStation(index, options) {
+    const opts = options || {};
+    const el = stationEls[index];
+    if (!el) return;
+
+    measureAnchors();
+    targetStationIndex = index;
+    isProgrammaticTravel = true;
+    window.clearTimeout(travelTimer);
+    travelTimer = 0;
+
+    if (opts.instant || reduceMotion.matches) {
+      window.scrollTo({ top: anchorsCache[index], behavior: 'auto' });
+      completeProgrammaticTravel(true);
+      return;
+    }
+
+    goToStation(index);
+    travelTimer = window.setTimeout(() => {
+      completeProgrammaticTravel(false);
+      if (isProgrammaticTravel) cancelProgrammaticTravel();
+    }, 2000);
+  }
+
+  function syncStationRoute() {
+    const index = stationIndexFromHash(window.location.hash);
+    if (index == null) return;
+    travelToStation(index, { instant: true, fromRoute: true });
+  }
+
   /* ── Scrollspy + HUD + ruta ──────────────────────────── */
 
   function setActiveStation(index) {
@@ -272,6 +353,13 @@
 
     if (routeFill) routeFill.style.width = (p * 100).toFixed(2) + '%';
     if (routeHere) routeHere.style.left = (p * 100).toFixed(2) + '%';
+
+    if (isProgrammaticTravel && targetStationIndex != null) {
+      const top = anchorsCache[targetStationIndex];
+      if (top != null && Math.abs(window.scrollY - top) <= 4) {
+        completeProgrammaticTravel(true);
+      }
+    }
   }
 
   /* ── Preloader ───────────────────────────────────────── */
@@ -289,6 +377,7 @@
     }, 720);
     measureAnchors();
     updateScrollUI();
+    syncStationRoute();
   }
 
   function runPreloader() {
@@ -413,7 +502,22 @@
 
     const scroller = projectsPane ? projectsPane.querySelector('.projects') : null;
     if (scroller) {
-      const top = card.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 10;
+      // Colchón final: permite que la última carta también quede al inicio del scroller.
+      if (window.matchMedia('(min-width: 901px)').matches) {
+        const cushion = Math.max(0, scroller.clientHeight - card.offsetHeight);
+        if (cushion > 0) {
+          let tail = scroller.querySelector('.projects__tail');
+          if (!tail) {
+            tail = document.createElement('div');
+            tail.className = 'projects__tail';
+            tail.setAttribute('aria-hidden', 'true');
+            scroller.appendChild(tail);
+          }
+          tail.style.height = cushion + 'px';
+        }
+      }
+
+      const top = card.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
       scroller.scrollTo({
         top: Math.max(0, top),
         behavior: reduceMotion.matches ? 'auto' : 'smooth'
@@ -513,15 +617,18 @@
   function renderGDD(data) {
     if (!gddDoc) return;
     const repoAction = data.repo
-      ? '<a class="btn btn--primary" href="' + data.repo + '" target="_blank" rel="noopener noreferrer">ABRIR REPOSITORIO EN GITHUB <span aria-hidden="true">↗</span></a>'
-      : '<span class="gdd__private">▣ CÓDIGO PRIVADO · DEMO BAJO CONSULTA</span>';
+      ? '<a class="btn btn--primary btn--github" href="' + data.repo + '" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true"><use href="#icon-github"></use></svg>REPOSITORIO <span aria-hidden="true">↗</span></a>'
+      : '<span class="gdd__private"><svg class="btn__icon" aria-hidden="true"><use href="#icon-lock"></use></svg>CÓDIGO PRIVADO · DEMO BAJO CONSULTA</span>';
     const subtitle = data.subtitle ? ' <span class="gdd__subtitle">' + data.subtitle + '</span>' : '';
+    const logo = data.logo
+      ? '<img class="gdd__logo" src="' + data.logo + '" alt="Logotipo de ' + data.title + '" width="96" height="96" loading="eager">'
+      : '';
 
     gddDoc.innerHTML =
       '<header class="gdd__head">' +
         '<div class="gdd__head-main">' +
           '<p class="gdd__eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>FICHA TÉCNICA · GDD</p>' +
-          '<div class="gdd__title-row">' +
+          '<div class="gdd__title-row">' + logo +
             '<span class="gdd__num" aria-hidden="true">' + data.num + '</span>' +
             '<h1 class="gdd__title" id="gddTitle" tabindex="-1">' + data.title + subtitle + '</h1>' +
           '</div>' +
@@ -572,6 +679,8 @@
     if (!data || !gdd) return;
     if (gddOpenSlug === slug && gdd.classList.contains('is-open')) return;
 
+    cancelProgrammaticTravel();
+
     if (!opts.fromRoute && window.location.hash !== '#/proyecto/' + slug) {
       try {
         window.history.pushState({ gdd: slug }, '', '#/proyecto/' + slug);
@@ -614,7 +723,7 @@
     }
 
     jumpToProjects();
-    replaceHash('#proyectos');
+    replaceHash('#/proyectos');
 
     const target = gddTrigger && !gddTrigger.closest('.nav__drop') && document.contains(gddTrigger)
       ? gddTrigger
@@ -626,6 +735,7 @@
   }
 
   function syncGddRoute() {
+    if (isProgrammaticTravel) return;
     const slug = gddSlugFromHash();
     if (slug && PROJECT_GDD[slug]) {
       openProjectGDD(slug, { fromRoute: true });
@@ -635,6 +745,20 @@
   }
 
   document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const stationLink = event.target.closest('a[href^="#"]');
+    if (stationLink && !stationLink.hasAttribute('data-gdd')) {
+      const stationIndex = stationIndexFromHash(stationLink.getAttribute('href'));
+      if (stationIndex != null) {
+        event.preventDefault();
+        setProjectsMenu(false);
+        setMenu(false);
+        travelToStation(stationIndex);
+        return;
+      }
+    }
+
     const back = event.target.closest('[data-gdd-back]');
     if (back) {
       event.preventDefault();
@@ -685,6 +809,20 @@
 
   window.addEventListener('popstate', syncGddRoute);
   window.addEventListener('hashchange', syncGddRoute);
+
+  window.addEventListener('popstate', () => {
+    if (!gddOpenSlug) syncStationRoute();
+  });
+  window.addEventListener('hashchange', () => {
+    if (!isProgrammaticTravel) syncStationRoute();
+  });
+
+  window.addEventListener('wheel', () => {
+    if (isProgrammaticTravel) cancelProgrammaticTravel();
+  }, { passive: true });
+  window.addEventListener('touchstart', () => {
+    if (isProgrammaticTravel) cancelProgrammaticTravel();
+  }, { passive: true });
 
   /* ── Reloj de Lima ───────────────────────────────────── */
 
@@ -806,6 +944,7 @@
   measureAnchors();
   updateScrollUI();
   syncGddRoute();
+  syncStationRoute();
 
   /* HUD split-flap inicial */
   window.requestAnimationFrame(() => {

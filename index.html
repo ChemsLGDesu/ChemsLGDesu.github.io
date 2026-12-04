@@ -17,6 +17,15 @@
 </head>
 <body class="is-loading">
 
+<svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="icon-github" viewBox="0 0 24 24">
+    <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
+  </symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24">
+    <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/>
+  </symbol>
+</svg>
+
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
 <!-- ═══════════════════ PRELOADER · PARTIDA ═══════════════════ -->
@@ -226,18 +235,22 @@
               <!-- Arte real: reemplaza este <img> por tu .gif/.png en img/projects/ -->
               <img src="img/projects/angel-of-the-road.svg" alt="Portada animada de The Angel of The Road: carretera wireframe y HUD de velocidad" width="600" height="375" loading="lazy">
               <span class="project__scan" aria-hidden="true"></span>
+              <img class="project__logo" src="img/projects/Logotipo_TheAngelsOfTheRoad.webp" alt="" width="56" height="56" loading="lazy">
               <span class="project__badge project__badge--done">COMPLETADO</span>
               <span class="project__media-cta" aria-hidden="true">VER GDD <span>→</span></span>
             </a>
             <div class="project__body">
               <h3 class="project__title"><a href="#/proyecto/angel-of-the-road" data-gdd="angel-of-the-road">The Angel of The Road</a></h3>
               <p class="project__text">Diseño de juego e interfaz: definición de mecánicas, flujo de pantallas y una UI que acompaña la narrativa sin competir con ella.</p>
-              <button class="project__gdd" type="button" data-gdd="angel-of-the-road">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+              <div class="project__actions">
+                <button class="project__btn project__btn--primary" type="button" data-gdd="angel-of-the-road">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+                <a class="project__btn project__btn--ghost" href="https://github.com/ChemsLGDesu/TheAngelOfTheRoad" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true"><use href="#icon-github"></use></svg>REPOSITORIO <span aria-hidden="true">↗</span></a>
+              </div>
               <ul class="tags tags--sm"><li>Game Design</li><li>UI Design</li><li>Unity</li></ul>
               <dl class="project__specs">
                 <div><dt>ROL</dt><dd>Game Designer &amp; UI Designer</dd></div>
                 <div><dt>ESTADO</dt><dd class="is-done">Completado</dd></div>
-                <div><dt>ENLACE</dt><dd><a href="https://github.com/ChemsLGDesu/TheAngelOfTheRoad" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+                <div><dt>REPO</dt><dd>GitHub</dd></div>
               </dl>
             </div>
           </article>
@@ -246,18 +259,22 @@
             <a class="project__media" href="#/proyecto/naval-warfare" data-gdd="naval-warfare" aria-label="Ver especificaciones GDD de Naval Warfare">
               <img src="img/projects/naval-warfare.svg" alt="Portada animada de Naval Warfare: radar sonar con barrido y silueta de flota" width="600" height="375" loading="lazy">
               <span class="project__scan" aria-hidden="true"></span>
+              <img class="project__logo" src="img/projects/Naval_Warfare.webp" alt="" width="56" height="56" loading="lazy">
               <span class="project__badge project__badge--done">COMPLETADO</span>
               <span class="project__media-cta" aria-hidden="true">VER GDD <span>→</span></span>
             </a>
             <div class="project__body">
               <h3 class="project__title"><a href="#/proyecto/naval-warfare" data-gdd="naval-warfare">Naval Warfare</a></h3>
               <p class="project__text">Programación de los sistemas jugables en Unity con C#: lógica de gameplay y estructuras preparadas para crecer sin deuda técnica.</p>
-              <button class="project__gdd" type="button" data-gdd="naval-warfare">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+              <div class="project__actions">
+                <button class="project__btn project__btn--primary" type="button" data-gdd="naval-warfare">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+                <a class="project__btn project__btn--ghost" href="https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true"><use href="#icon-github"></use></svg>REPOSITORIO <span aria-hidden="true">↗</span></a>
+              </div>
               <ul class="tags tags--sm"><li>Unity</li><li>C#</li><li>Gameplay</li></ul>
               <dl class="project__specs">
                 <div><dt>ROL</dt><dd>Programador &amp; Game Developer</dd></div>
                 <div><dt>ESTADO</dt><dd class="is-done">Completado</dd></div>
-                <div><dt>ENLACE</dt><dd><a href="https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+                <div><dt>REPO</dt><dd>GitHub</dd></div>
               </dl>
             </div>
           </article>
@@ -266,18 +283,22 @@
             <a class="project__media" href="#/proyecto/rhythm-path" data-gdd="rhythm-path" aria-label="Ver especificaciones GDD de RhythmPath">
               <img src="img/projects/rhythm-path.svg" alt="Portada animada de RhythmPath: espectro musical, carriles de ritmo y pulsos por BPM" width="600" height="375" loading="lazy">
               <span class="project__scan" aria-hidden="true"></span>
+              <img class="project__logo" src="img/projects/RhythmPath.webp" alt="" width="56" height="56" loading="lazy">
               <span class="project__badge project__badge--wip">EN DESARROLLO</span>
               <span class="project__media-cta" aria-hidden="true">VER GDD <span>→</span></span>
             </a>
             <div class="project__body">
               <h3 class="project__title"><a href="#/proyecto/rhythm-path" data-gdd="rhythm-path">RhythmPath</a></h3>
               <p class="project__text">Videojuego de ritmo musical en Unity 6 enfocado en sincronización precisa de audio, sistemas modulares y feedback visual limpio en UI.</p>
-              <button class="project__gdd" type="button" data-gdd="rhythm-path">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+              <div class="project__actions">
+                <button class="project__btn project__btn--primary" type="button" data-gdd="rhythm-path">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+                <a class="project__btn project__btn--ghost" href="https://github.com/ChemsLGDesu/RhythmPath" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true"><use href="#icon-github"></use></svg>REPOSITORIO <span aria-hidden="true">↗</span></a>
+              </div>
               <ul class="tags tags--sm"><li>Unity 6</li><li>C#</li><li>Audio Sync</li><li>UI</li></ul>
               <dl class="project__specs">
                 <div><dt>ROL</dt><dd>Creador &amp; Programador C#</dd></div>
                 <div><dt>ESTADO</dt><dd class="is-wip">En desarrollo</dd></div>
-                <div><dt>ENLACE</dt><dd><a href="https://github.com/ChemsLGDesu/RhythmPath" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+                <div><dt>REPO</dt><dd>GitHub</dd></div>
               </dl>
             </div>
           </article>
@@ -286,18 +307,22 @@
             <a class="project__media" href="#/proyecto/operacion-exodo" data-gdd="operacion-exodo" aria-label="Ver especificaciones GDD de Operación Éxodo">
               <img src="img/projects/operacion-exodo.svg" alt="Portada animada de Operación Éxodo: mapa táctico topográfico y rutas de extracción" width="600" height="375" loading="lazy">
               <span class="project__scan" aria-hidden="true"></span>
+              <img class="project__logo" src="img/projects/Operación_Éxodo.webp" alt="" width="56" height="56" loading="lazy">
               <span class="project__badge project__badge--done">COMPLETADO</span>
               <span class="project__media-cta" aria-hidden="true">VER GDD <span>→</span></span>
             </a>
             <div class="project__body">
               <h3 class="project__title"><a href="#/proyecto/operacion-exodo" data-gdd="operacion-exodo">Operación Éxodo</a></h3>
               <p class="project__text">Contribución como Game Developer: implementación de sistemas y soporte al equipo, con código modular y trabajo coordinado entre áreas.</p>
-              <button class="project__gdd" type="button" data-gdd="operacion-exodo">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+              <div class="project__actions">
+                <button class="project__btn project__btn--primary" type="button" data-gdd="operacion-exodo">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+                <a class="project__btn project__btn--ghost" href="https://github.com/Diego27SEN/OPERACIONEXODO" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true"><use href="#icon-github"></use></svg>REPOSITORIO <span aria-hidden="true">↗</span></a>
+              </div>
               <ul class="tags tags--sm"><li>Unity</li><li>C#</li><li>Gameplay</li></ul>
               <dl class="project__specs">
                 <div><dt>ROL</dt><dd>Contribuidor / Game Developer</dd></div>
                 <div><dt>ESTADO</dt><dd class="is-done">Completado</dd></div>
-                <div><dt>ENLACE</dt><dd><a href="https://github.com/Diego27SEN/OPERACIONEXODO" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+                <div><dt>REPO</dt><dd>GitHub</dd></div>
               </dl>
             </div>
           </article>
@@ -306,18 +331,22 @@
             <a class="project__media" href="#/proyecto/duelo-de-gremios" data-gdd="duelo-de-gremios" aria-label="Ver especificaciones GDD de Duelo de Gremios">
               <img src="img/projects/duelo-de-gremios.svg" alt="Portada animada de Duelo de Gremios: tablero táctico isométrico con nodos y conexión cloud" width="600" height="375" loading="lazy">
               <span class="project__scan" aria-hidden="true"></span>
+              <img class="project__logo" src="img/projects/Duelo_De_Gremios.webp" alt="" width="56" height="56" loading="lazy">
               <span class="project__badge project__badge--wip">EN DESARROLLO</span>
               <span class="project__media-cta" aria-hidden="true">VER GDD <span>→</span></span>
             </a>
             <div class="project__body">
               <h3 class="project__title"><a href="#/proyecto/duelo-de-gremios" data-gdd="duelo-de-gremios">Duelo de Gremios</a></h3>
-              <p class="project__text">RPG táctico 2D asíncrono. Arquitectura en Unity con Cloud Save, Matchmaker y UI Toolkit para una experiencia consistente entre sesiones. Código privado; demo disponible bajo consulta.</p>
-              <button class="project__gdd" type="button" data-gdd="duelo-de-gremios">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+              <p class="project__text">RPG táctico 2D asíncrono con Unity, UGS y UI Toolkit. Código privado; demo disponible bajo consulta.</p>
+              <div class="project__actions">
+                <button class="project__btn project__btn--primary" type="button" data-gdd="duelo-de-gremios">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+                <span class="project__btn project__btn--private"><svg class="btn__icon" aria-hidden="true"><use href="#icon-lock"></use></svg>CÓDIGO PRIVADO</span>
+              </div>
               <ul class="tags tags--sm"><li>Unity</li><li>UGS</li><li>Cloud Save</li><li>Matchmaker</li><li>UI Toolkit</li></ul>
               <dl class="project__specs">
                 <div><dt>ROL</dt><dd>Creador &amp; Game Developer</dd></div>
                 <div><dt>ESTADO</dt><dd class="is-wip">En desarrollo</dd></div>
-                <div><dt>REPO</dt><dd class="is-private">▣ Código privado</dd></div>
+                <div><dt>REPO</dt><dd class="is-private">Privado</dd></div>
               </dl>
             </div>
           </article>
@@ -326,18 +355,22 @@
             <a class="project__media" href="#/proyecto/what-if-peru" data-gdd="what-if-peru" aria-label="Ver especificaciones GDD de What If Perú">
               <img src="img/projects/what-if-peru.svg" alt="Portada animada de What If Perú: árbol de decisiones ramificado con conexiones luminosas" width="600" height="375" loading="lazy">
               <span class="project__scan" aria-hidden="true"></span>
+              <img class="project__logo" src="img/projects/Logotipo_WhatIfPeru.webp" alt="" width="56" height="56" loading="lazy">
               <span class="project__badge project__badge--done">COMPLETADO</span>
               <span class="project__media-cta" aria-hidden="true">VER GDD <span>→</span></span>
             </a>
             <div class="project__body">
               <h3 class="project__title"><a href="#/proyecto/what-if-peru" data-gdd="what-if-peru">What If Perú <span class="project__sub">(Aventura Narrativa Histórica)</span></a></h3>
               <p class="project__text">Aventura narrativa sobre la Guerra del Pacífico construida con árboles de decisión en ScriptableObjects e interfaces en UI Toolkit.</p>
-              <button class="project__gdd" type="button" data-gdd="what-if-peru">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+              <div class="project__actions">
+                <button class="project__btn project__btn--primary" type="button" data-gdd="what-if-peru">VER ESPECIFICACIONES / GDD <span aria-hidden="true">→</span></button>
+                <a class="project__btn project__btn--ghost" href="https://github.com/juanperalta-wq/what-if" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true"><use href="#icon-github"></use></svg>REPOSITORIO <span aria-hidden="true">↗</span></a>
+              </div>
               <ul class="tags tags--sm"><li>ScriptableObjects</li><li>Árboles de decisión</li><li>UI Toolkit</li></ul>
               <dl class="project__specs">
                 <div><dt>ROL</dt><dd>Game Designer &amp; UI Developer</dd></div>
                 <div><dt>ESTADO</dt><dd class="is-done">Completado</dd></div>
-                <div><dt>ENLACE</dt><dd><a href="https://github.com/juanperalta-wq/what-if" target="_blank" rel="noopener noreferrer">Repositorio ↗</a></dd></div>
+                <div><dt>REPO</dt><dd>GitHub</dd></div>
               </dl>
             </div>
           </article>

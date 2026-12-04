@@ -104,6 +104,16 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 7. **Responsive:** por debajo de `900px` el documento pasa a una columna, la barra compacta sus etiquetas y el ancho se mantiene en `scrollWidth === clientWidth`; las portadas SVG se muestran completas en el visor 16:9.
 8. **Estado:** cambios en `index.html`, `css/style.css`, `js/script.js`, los 6 SVG y esta bitácora. **Sin commit ni push en esta sesión.**
 
+### 3 de diciembre de 2026 — Ajustes de logos, botones y navegación
+
+1. **Lectura del brief** `Agentes/Promts/Prompt_Ajustes_Logos_Y_Bugs.md` y medición previa del HUD, el panel de proyectos y las tarjetas antes de tocar estilos.
+2. **HUD bajo el header:** se reforzó el `padding-top` del hero (`calc(var(--header-h) + clamp(28px, 4vh, 42px))`) y un ajuste móvil equivalente. El panel `01 INICIO` queda completamente debajo del header fijo en `1440×900`, `1440×805`, `1024×768` y `390×844`.
+3. **Navegación dirigida:** se añadió el estado `isProgrammaticTravel` con `targetStationIndex` en `js/script.js`. Header, barra inferior de estaciones, `SALTAR VIAJE` y enlaces internos viajan con `travelToStation()`; el hash (`#/inicio`, `#/proyectos`, etc.) solo se actualiza al llegar, y la rueda/touch cancelan el viaje. Se eliminó el desvío que hacía terminar `01 INICIO` o `05 CONTACTO` en `03 PROYECTOS`.
+4. **Estación 03:** el índice de los 6 juegos subió a `14px` con más aire vertical y color de mayor contraste. La portada de la tarjeta pasó a un banner `2.6 / 1` y el cuerpo redujo gaps y padding; la tarjeta completa mide `483px` y cabe en el scroller (`622px` a 900, `533px` a 805). Al pulsar un ítem del índice la tarjeta queda a `gap 0` del inicio del scroller, incluida la última, sin ocultar la cabecera del panel (se añade un colchón final calculado).
+5. **Botones de tarjeta:** `VER ESPECIFICACIONES / GDD →` usa `13px`, padding `10px 16px` y jerarquía dorada. Se añadió `REPOSITORIO ↗` con el icono SVG oficial de GitHub; Duelo de Gremios muestra `CÓDIGO PRIVADO` con candado. También se agrandaron `ROL`, `ESTADO`, `REPO` y la descripción de cada tarjeta.
+6. **Logos reales:** los 6 emblemas `.webp` se muestran a `54px` sobre la esquina inferior izquierda de la portada, con fondo `#0D0E12`, borde dorado sutil y esquinas redondeadas. En la ficha GDD aparecen a `96px` junto al título, conservando la portada SVG 16:9 debajo. Se usaron los nombres reales: `Logotipo_TheAngelsOfTheRoad.webp`, `Naval_Warfare.webp`, `RhythmPath.webp`, `Operación_Éxodo.webp`, `Duelo_De_Gremios.webp` y `Logotipo_WhatIfPeru.webp`.
+7. **Estado:** cambios en `index.html`, `css/style.css`, `js/script.js` y esta bitácora; los 6 `.webp` quedan como archivos nuevos. **Sin commit ni push en esta sesión.**
+
 ---
 
 ## 4. Estado de los proyectos
@@ -191,6 +201,18 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 - `prefers-reduced-motion`: la ficha abre igual y sin errores.
 - Capturas revisadas: `l-desktop-inicio/proyectos/arquitectura/contacto/travel`, `k-desktop-gdd-01/04`, `k-desktop-gdd-deeplink`, `k-mobile-gdd-05`, `m-mobile-inicio/proyectos/contacto`, `m-tablet-gdd` y `m-reduced-gdd`.
 
+### Verificación de logos, botones y navegación (3 dic 2026)
+
+- `node --check js/script.js` → **OK**; CSS con **549 llaves** abre/cierra balanceadas.
+- Chrome DevTools Protocol (headless, `file://`), consola y excepciones: **0 errores** en escritorio, tablet y móvil.
+- HUD `01 INICIO` completamente debajo del header fijo: `1440×900` (top `160` vs header `75`), `1440×805` (`113` vs `75`), `1024×768` (`95` vs `67`) y `390×844` (`90` vs `67`).
+- Navegación directa verificada: `01 → 05`, `05 → 01`, barra inferior y `SALTAR VIAJE` llegan a la estación correcta; a los `300ms` el hash sigue vacío y solo cambia al llegar (`#/contacto`, `#/inicio`, `#/proyectos`). Enlaces profundos (`#/contacto`) y `history.back()` también funcionan.
+- Estación 03: los 6 ítems del índice alinean su tarjeta a `gap 0` del scroller, con la cabecera del panel visible. Tarjeta completa `483px` dentro de `622px` (1440×900) y `533px` (1440×805); también cabe en `1366×768`, `1280×720` y `1024×768`.
+- Los 6 emblemas `.webp` cargan con `naturalWidth > 0` (Angel `40×50`, Naval/RhythmPath/WhatIf `2048×2048`, Éxodo/Duelo `1254×1254`), tanto en tarjetas como en las fichas GDD.
+- Botones: `VER ESPECIFICACIONES / GDD` a `13px` y `10px 16px`; `REPOSITORIO ↗` con icono GitHub; Duelo muestra `CÓDIGO PRIVADO` con candado y su ficha conserva `CÓDIGO PRIVADO · DEMO BAJO CONSULTA`.
+- Sin overflow horizontal: `scrollWidth === clientWidth` en **1440×900**, **1440×805**, **1024×768**, **390×844** y en las fichas GDD.
+- Las 6 fichas mantienen `hash`, 4 secciones, portada SVG, logo junto al título y botón de repositorio o aviso privado.
+
 > Nota de Git: el commit `a34c8f1` ("Portafolio Creado", 5 nov 2026 15:42) contiene el sitio nuevo y ya está en `origin/Principal`. `main` sigue con el portafolio viejo (`93c45bf`).
 
 ---
@@ -216,13 +238,20 @@ ChemsLGDesu.github.io/
 │       ├── rhythm-path.svg
 │       ├── operacion-exodo.svg
 │       ├── duelo-de-gremios.svg
-│       └── what-if-peru.svg
+│       ├── what-if-peru.svg
+│       ├── Logotipo_TheAngelsOfTheRoad.webp
+│       ├── Naval_Warfare.webp
+│       ├── RhythmPath.webp
+│       ├── Operación_Éxodo.webp
+│       ├── Duelo_De_Gremios.webp
+│       └── Logotipo_WhatIfPeru.webp
 └── Agentes/
     ├── Cerebro/
     │   └── Bitacora_Portafolio.md   ← este archivo
     └── Promts/
         ├── Entorno3D.md
-        └── DiseñoFinal.md
+        ├── DiseñoFinal.md
+        └── Prompt_Ajustes_Logos_Y_Bugs.md
 ```
 
 ---
@@ -230,7 +259,7 @@ ChemsLGDesu.github.io/
 ## 7. Pendientes / por confirmar
 
 1. **Commit y push** de los ajustes finales (hoy todo está sin commitear) y **desplegar con GitHub Actions** (ver sección 8).
-2. **Capturas reales** de los proyectos: hoy hay 6 SVG animados únicos, listos para sustituirse por `.gif`/`.png` reales sin tocar el layout.
+2. **Capturas reales** de los proyectos: los 6 emblemas `.webp` ya están integrados; las portadas de las tarjetas siguen siendo los 6 SVG animados, listos para sustituirse por `.gif`/`.png` reales sin tocar el layout.
 3. Revisar los textos de las 6 fichas GDD y de cada proyecto para que coincidan exactamente con el portafolio deseado; los datos viven en `PROJECT_GDD` (`js/script.js`).
 4. Opcional: añadir capturas o video del recorrido final a la documentación.
 5. Comprobar en el dominio publicado que los enlaces profundos `#/proyecto/<slug>` abren la ficha correcta (GitHub Pages sirve el mismo `index.html`).
