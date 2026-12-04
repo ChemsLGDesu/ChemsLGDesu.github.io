@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 375" width="600" height="375" role="img" aria-label="What If Perú: árbol de decisiones ramificado con conexiones luminosas estilo ScriptableObjects">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0A0E"/>
+      <stop offset=".55" stop-color="#0B0C10"/>
+      <stop offset="1" stop-color="#100C0A"/>
+    </linearGradient>
+    <linearGradient id="linkA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E5B567" stop-opacity=".1"/>
+      <stop offset=".5" stop-color="#E5B567" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#E5B567" stop-opacity=".1"/>
+    </linearGradient>
+    <radialGradient id="node" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E5B567" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#E5B567" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".74">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="375" fill="url(#bg)"/>
+
+  <!-- retícula tenue -->
+  <g stroke="#E5B567" stroke-opacity=".05">
+    <path d="M0 75h600M0 150h600M0 225h600M0 300h600"/>
+    <path d="M100 0v375M200 0v375M300 0v375M400 0v375M500 0v375"/>
+  </g>
+
+  <!-- conexiones -->
+  <g fill="none" stroke-linecap="round">
+    <!-- raíz -> nivel 1 -->
+    <path d="M96 188 C150 188 158 118 210 118" stroke="#E5B567" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="M96 188 C150 188 158 258 210 258" stroke="#E5B567" stroke-opacity=".4" stroke-width="1.4"/>
+
+    <!-- nivel 1 -> nivel 2 -->
+    <path d="M262 118 C306 118 316 76 360 76" stroke="#E5B567" stroke-opacity=".6" stroke-width="1.2"/>
+    <path d="M262 118 C306 118 316 156 360 156" stroke="#38BDF8" stroke-opacity=".42" stroke-width="1.2"/>
+    <path d="M262 258 C306 258 316 218 360 218" stroke="#E5B567" stroke-opacity=".42" stroke-width="1.2"/>
+    <path d="M262 258 C306 258 316 300 360 300" stroke="#B69DF8" stroke-opacity=".42" stroke-width="1.2"/>
+
+    <!-- nivel 2 -> nivel 3 -->
+    <path d="M416 76 C452 76 462 46 500 46" stroke="#E5B567" stroke-opacity=".5" stroke-width="1.2"/>
+    <path d="M416 76 C452 76 462 104 500 104" stroke="#E5B567" stroke-opacity=".3" stroke-width="1.2"/>
+    <path d="M416 156 C452 156 462 132 500 132" stroke="#38BDF8" stroke-opacity=".35" stroke-width="1.2"/>
+    <path d="M416 218 C452 218 462 196 500 196" stroke="#E5B567" stroke-opacity=".34" stroke-width="1.2"/>
+    <path d="M416 218 C452 218 462 244 500 244" stroke="#E5B567" stroke-opacity=".22" stroke-width="1.2"/>
+    <path d="M416 300 C452 300 462 330 500 330" stroke="#B69DF8" stroke-opacity=".34" stroke-width="1.2"/>
+  </g>
+
+  <!-- pulsos viajando por las conexiones -->
+  <g fill="#F3CC8B">
+    <circle r="2.6">
+      <animateMotion dur="3.2s" repeatCount="indefinite" path="M96 188 C150 188 158 118 210 118"/>
+    </circle>
+    <circle r="2.2" fill="#7DD8FF">
+      <animateMotion dur="3.8s" begin="-1.2s" repeatCount="indefinite" path="M262 118 C306 118 316 156 360 156"/>
+    </circle>
+    <circle r="2.2" fill="#C6B0FF">
+      <animateMotion dur="4.1s" begin="-2.4s" repeatCount="indefinite" path="M262 258 C306 258 316 300 360 300"/>
+    </circle>
+    <circle r="2" fill="#F3CC8B">
+      <animateMotion dur="3.5s" begin="-.6s" repeatCount="indefinite" path="M416 76 C452 76 462 46 500 46"/>
+    </circle>
+  </g>
+
+  <!-- nodos -->
+  <g font-family="'Cascadia Code', Consolas, monospace">
+    <!-- raíz -->
+    <g transform="translate(96 188)">
+      <circle r="34" fill="url(#node)"/>
+      <circle r="15" fill="rgba(229,181,103,.14)" stroke="#E5B567"/>
+      <circle r="3.4" fill="#F3CC8B"/>
+      <text x="0" y="42" font-size="7" fill="#E5B567" text-anchor="middle" letter-spacing="1.4">INICIO</text>
+      <text x="0" y="54" font-size="6" fill="#7C8794" text-anchor="middle" letter-spacing="1">SO · RAIZ</text>
+    </g>
+
+    <!-- nivel 1 -->
+    <g transform="translate(236 118)">
+      <circle r="26" fill="url(#node)"/>
+      <circle r="11" fill="rgba(229,181,103,.13)" stroke="#E5B567" stroke-opacity=".9"/>
+      <text x="0" y="38" font-size="6" fill="#C9D2DC" text-anchor="middle" letter-spacing="1">DECISIÓN A</text>
+    </g>
+    <g transform="translate(236 258)">
+      <circle r="22" fill="url(#node)"/>
+      <circle r="9" fill="rgba(229,181,103,.1)" stroke="#E5B567" stroke-opacity=".65"/>
+      <text x="0" y="34" font-size="6" fill="#C9D2DC" text-anchor="middle" letter-spacing="1">DECISIÓN B</text>
+    </g>
+
+    <!-- nivel 2 -->
+    <g transform="translate(388 76)">
+      <circle r="20" fill="url(#node)"/>
+      <circle r="8" fill="rgba(229,181,103,.12)" stroke="#E5B567" stroke-opacity=".8"/>
+    </g>
+    <g transform="translate(388 156)">
+      <circle r="20" fill="url(#node)"/>
+      <circle r="8" fill="rgba(56,189,248,.12)" stroke="#38BDF8" stroke-opacity=".8"/>
+    </g>
+    <g transform="translate(388 218)">
+      <circle r="18" fill="url(#node)"/>
+      <circle r="7" fill="rgba(229,181,103,.1)" stroke="#E5B567" stroke-opacity=".6"/>
+    </g>
+    <g transform="translate(388 300)">
+      <circle r="18" fill="url(#node)"/>
+      <circle r="7" fill="rgba(182,157,248,.12)" stroke="#B69DF8" stroke-opacity=".7"/>
+    </g>
+
+    <!-- nivel 3 -->
+    <g transform="translate(524 46)">
+      <circle r="14" fill="url(#node)"/>
+      <circle r="5" fill="#E5B567"/>
+    </g>
+    <g transform="translate(524 104)">
+      <circle r="11" fill="none" stroke="#E5B567" stroke-opacity=".5"/>
+      <circle r="3.5" fill="#E5B567" fill-opacity=".7"/>
+    </g>
+    <g transform="translate(524 132)">
+      <circle r="11" fill="none" stroke="#38BDF8" stroke-opacity=".5"/>
+      <circle r="3.5" fill="#38BDF8" fill-opacity=".7"/>
+    </g>
+    <g transform="translate(524 196)">
+      <circle r="13" fill="none" stroke="#E5B567" stroke-opacity=".5"/>
+      <circle r="4" fill="#E5B567" fill-opacity=".7"/>
+    </g>
+    <g transform="translate(524 244)">
+      <circle r="10" fill="none" stroke="#E5B567" stroke-opacity=".35"/>
+      <circle r="3" fill="#E5B567" fill-opacity=".5"/>
+    </g>
+    <g transform="translate(524 330)">
+      <circle r="12" fill="none" stroke="#B69DF8" stroke-opacity=".5"/>
+      <circle r="3.5" fill="#B69DF8" fill-opacity=".7"/>
+    </g>
+
+    <!-- etiquetas de rama -->
+    <g font-size="6" fill="#7C8794" letter-spacing=".8">
+      <text x="306" y="66">SI</text>
+      <text x="306" y="150">NO</text>
+      <text x="306" y="212">1941</text>
+      <text x="306" y="296">1883</text>
+    </g>
+  </g>
+
+  <!-- HUD -->
+  <g font-family="'Cascadia Code', Consolas, monospace">
+    <text x="34" y="58" font-size="11" fill="#E5B567" letter-spacing="3">WHAT IF / PERÚ</text>
+    <text x="34" y="76" font-size="8" fill="#7C8794" letter-spacing="1.6">AVENTURA NARRATIVA HISTÓRICA</text>
+    <path d="M34 84h176" stroke="#E5B567" stroke-opacity=".25"/>
+
+    <g transform="translate(430 30)" text-anchor="end">
+      <text x="0" y="0" font-size="7" fill="#7C8794" letter-spacing="1.2">ÁRBOL DE DECISIONES</text>
+      <text x="0" y="16" font-size="9" fill="#E5B567" letter-spacing="1">SCRIPTABLE OBJECTS</text>
+      <text x="0" y="34" font-size="7" fill="#7C8794" letter-spacing="1.2">UI TOOLKIT · 18 NODOS</text>
+    </g>
+
+    <g transform="translate(34 330)">
+      <text font-size="7" fill="#7C8794" letter-spacing="1.4">RUTA ACTUAL</text>
+      <text y="16" font-size="8" fill="#F3F1EA" letter-spacing="1">CAPÍTULO II — LA DECISIÓN</text>
+    </g>
+  </g>
+
+  <rect width="600" height="375" fill="url(#vig)"/>
+  <rect x=".5" y=".5" width="599" height="374" fill="none" stroke="#E5B567" stroke-opacity=".18"/>
+</svg>

@@ -1,8 +1,8 @@
 # Bitácora del Portafolio — James Goñe
 
 **Última actualización:** 3 de diciembre de 2026
-**Ruta del proyecto:** `C:\Users\Alumno\Documents\GitHub\ChemsLGDesu.github.io`
-**Estado general:** rediseño editorial completo en el árbol de trabajo, validado en navegador. Pendiente commit, push y despliegue en GitHub Pages.
+**Ruta del proyecto:** `C:\Users\James\Videos\TECSUP\GitHubDesktop\ChemsLGDesu.github.io`
+**Estado general:** rediseño interactivo «recorrido 3D» completo en el árbol de trabajo, validado en navegador. Pendiente commit, push y despliegue en GitHub Pages.
 
 ---
 
@@ -10,10 +10,10 @@
 
 Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lozano** (Game Developer, Programador C#, Game Designer & UI Designer).
 
-- **Stack:** HTML5 semántico + CSS3 + JavaScript vanilla (sin frameworks ni CDN).
-- **Diseño:** dirección editorial/técnica oscura, wireframe y acentos ámbar; responsive mobile-first.
-- **Secciones:** Inicio, Manifiesto, Habilidades, Proyectos, Filosofía, Perfil y Contacto.
-- **Briefs de referencia:** `Agentes/Promts/Pront para el Portafolio.md` (base) y `Agentes/Promts/Diseño_Portafolio.md` (rediseño del 3 dic 2026).
+- **Stack:** HTML5 semántico + CSS3 + JavaScript vanilla. Sin frameworks ni CDN: el recorrido 3D se dibuja en Canvas 2D con proyección en perspectiva propia.
+- **Diseño:** experiencia de estudio de videojuegos: preloader «Partida.», HUD split-flap, túnel wireframe ámbar/cian controlado por scroll, paneles técnicos y portadas SVG animadas.
+- **Ruta de 5 estaciones:** `01 INICIO` → `02 HABILIDADES` → `03 PROYECTOS` → `04 ARQUITECTURA` → `05 CONTACTO`, sincronizada con la barra fija inferior.
+- **Briefs de referencia:** `Agentes/Promts/Pront para el Portafolio.md` (base), `Agentes/Promts/Diseño_Portafolio.md` (rediseño editorial del 3 dic 2026) y `Agentes/Promts/DiseñoVisual.md` (rediseño interactivo del 3 dic 2026).
 
 ---
 
@@ -22,9 +22,10 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 | Tema | Decisión | Motivo |
 |---|---|---|
 | CSS | CSS propio en `css/style.css` | El brief permitía `style.css` si no se usaba Tailwind. Da control total del diseño sin depender de un CDN. |
-| Portadas | SVG placeholder tintado por proyecto con la variable `--pa` | El brief pedía un espacio para imagen/GIF; aún no hay capturas reales. |
+| Escena 3D | Canvas 2D con proyección en perspectiva propia | Evita un CDN y mantiene control total del trazo, el rendimiento y `prefers-reduced-motion`. |
+| Portadas | 6 SVG animados únicos (`img/projects/*.svg`) | Reemplazan el placeholder repetido; el `<img>` se puede cambiar por un `.gif`/`.png` real sin tocar el layout. |
 | Estados | 4 completados + 2 en desarrollo | El brief de rediseño (3 dic 2026) confirma esta distribución. |
-| Upwork | Enlace genérico a `https://www.upwork.com/` | No se proporcionó la URL del perfil. **Por reemplazar.** |
+| Upwork | Enlace real al perfil freelance | Se proporcionó la URL: `https://www.upwork.com/freelancers/~0150d627432b9f35e4`. |
 
 ---
 
@@ -63,6 +64,19 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 7. **Decisión de estructura:** el brief agrupa “Filosofía y Perfil”; se dividió en `#filosofia` (principios) y `#perfil` (biografía + ticket) para que el scrollspy y la barra de ruta tengan anclas limpias. El orden de contenido se conserva.
 8. **Estado:** los tres archivos y la bitácora están modificados en el árbol de trabajo. **No se ha creado commit ni push en esta sesión.**
 
+### 3 de diciembre de 2026 — Rediseño interactivo «recorrido 3D»
+
+1. **Lectura del brief** `Agentes/Promts/DiseñoVisual.md` y del estado real del sitio (HTML/CSS/JS, `img/projects/placeholder.svg`). Se decidió reconstruir la experiencia completa en lugar de retocar el rediseño editorial anterior.
+2. **Hero de identidad:** se eliminó el titular genérico «Los buenos juegos no surgen al azar» y el bloque manifiesto/ticker «Diferente. A propósito.». El hero abre con `PORTAFOLIO INTERACTIVO • LIMA, PERÚ`, el nombre **James Goñe** (apellido en ámbar), el subtítulo `Game Developer, Programador C# & Game / UI Designer` y una descripción de dos líneas sobre arquitectura modular en Unity.
+3. **Preloader «Partida.»:** fondo `#08080A`, título ligero, barra fina dorada `#E5B567`, contador de porcentaje y las 5 estaciones antes de revelar la escena. Se resuelve solo, se elimina del DOM y respeta `prefers-reduced-motion` (sin animación, cierre inmediato).
+4. **HUD split-flap:** tablero superior izquierdo con reloj real de Lima (`America/Lima`), indicador verde pulsante `● DISPONIBLE PARA PROYECTOS`, línea `DEV 01 • UNITY 6 / C# • ESTADO: LISTO`, especificaciones `ARQUITECTURA ↗ GAME DESIGN ↗ UI TOOLKIT ↗ AGENTES IA` y estación actual. La estación cambia con animación de caracteres tipo split-flap al hacer scroll.
+5. **Escena 3D en Canvas 2D:** túnel/riel wireframe con proyección en perspectiva real, líneas ámbar y cian, suelo de rejilla, torres, puentes, mástiles, nodos de sistema, arcos y partículas flotantes. La cámara avanza y retrocede suavemente con el scroll y responde al puntero. El bucle se pausa con la pestaña oculta y se desactiva con `prefers-reduced-motion` (queda un fotograma estático).
+6. **Ruta de 5 estaciones:** la barra fija inferior y el scrollspy pasan del esquema anterior de 6 estaciones (Inicio/Habilidades/Proyectos/Filosofía/Perfil/Contacto) a `01 INICIO · 02 HABILIDADES · 03 PROYECTOS · 04 ARQUITECTURA · 05 CONTACTO`. Filosofía y Perfil se integraron en `04 ARQUITECTURA` (principios + perfil + ticket técnico). La barra muestra relleno, marcador y contador sincronizados.
+7. **Portadas únicas:** se reemplazó el `placeholder.svg` repetido por 6 SVG animados con CSS/SMIL interno (sin scripts): carretera en perspectiva y HUD de velocidad (The Angel of The Road), radar sonar y flota (Naval Warfare), espectro musical y carriles (RhythmPath), mapa topográfico táctico (Operación Éxodo), tablero isométrico y conexión UGS (Duelo de Gremios) y árbol de decisiones con ScriptableObjects (What If Perú). Cada `<img>` conserva un comentario para sustituirlo por un `.gif`/`.png` real.
+8. **Contenido y enlaces:** roles, estados y URLs exactos de los 6 proyectos; correo `jamesgonelozano@gmail.com`; GitHub `https://github.com/ChemsLGDesu`; Upwork `https://www.upwork.com/freelancers/~0150d627432b9f35e4?mp_source=share`. Todos los enlaces externos usan `target="_blank" rel="noopener noreferrer"`. Duelo de Gremios indica código privado con demo bajo consulta.
+9. **Adaptación de altura:** en portátiles (≤900 px de alto) el hero se compacta para que el CTA principal quede sobre el pliegue; la descripción usa dos líneas con `span` en lugar de `<br>` para no perder el espacio al pasar a una sola línea en móvil.
+10. **Estado:** `index.html`, `css/style.css`, `js/script.js` y los 6 SVG nuevos están en el árbol de trabajo. **Sin commit ni push en esta sesión.**
+
 ---
 
 ## 4. Estado de los proyectos
@@ -71,15 +85,15 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 |---|---|---|---|---|
 | 01 | The Angel of The Road | Game Designer & UI Designer | Completado | https://github.com/ChemsLGDesu/TheAngelOfTheRoad |
 | 02 | Naval Warfare | Programador & Game Developer | Completado | https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF |
-| 03 | RhythmPath | Creador | En desarrollo (confirmado en el brief) | https://github.com/ChemsLGDesu/RhythmPath |
+| 03 | RhythmPath | Creador & Programador C# | En desarrollo | https://github.com/ChemsLGDesu/RhythmPath |
 | 04 | Operación Éxodo | Contribuidor / Game Developer | Completado | https://github.com/Diego27SEN/OPERACIONEXODO |
-| 05 | Duelo de Gremios | Creador | En desarrollo (asumido) | Código privado |
-| 06 | Aventura Narrativa Histórica | Game Designer & UI Developer | Completado (asumido) | Código privado |
+| 05 | Duelo de Gremios | Creador & Game Developer | En desarrollo | Código privado · demo bajo consulta |
+| 06 | What If Perú — Aventura Narrativa Histórica | Game Designer & UI Developer | Completado | https://github.com/juanperalta-wq/what-if |
 
-**Tecnologías de Duelo de Gremios según el brief:** Unity, UGS, Cloud Save, Matchmaker, UI Toolkit.
-**Aventura Narrativa:** árboles de decisión con ScriptableObjects y UI Toolkit (Guerra del Pacífico).
+**Tecnologías de Duelo de Gremios:** Unity, UGS, Cloud Save, Matchmaker, UI Toolkit.
+**What If Perú:** árboles de decisión con ScriptableObjects y UI Toolkit (Guerra del Pacífico).
 
-> Actualización 3 dic 2026: el nuevo brief de rediseño confirma **4 completados + 2 en desarrollo** y detalla roles, tecnologías y enlaces de los 6 proyectos. La tabla anterior se conserva como registro histórico.
+> Actualización 3 dic 2026: la tabla refleja los roles y enlaces exactos confirmados por el brief de rediseño interactivo: **4 completados + 2 en desarrollo**.
 
 ---
 
@@ -111,6 +125,19 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 - Dropdown de habilidades: visible al hover, 6 enlaces con destino válido.
 - Sin errores de consola ni excepciones. `placeholder.svg` carga correctamente; las capturas reales siguen pendientes.
 
+### Verificación del rediseño interactivo (3 dic 2026)
+
+- `node --check js/script.js` → **OK**.
+- Chrome DevTools Protocol (headless) con `file://`, consola y excepciones capturadas: **0 errores**.
+- Sin overflow horizontal: `scrollWidth === clientWidth` en **390 px** (móvil) y **1424 px** (ventana de 1440, sin desbordes detectados por elemento).
+- **6 proyectos**, **5 nodos de ruta**, **6 portadas** con `naturalWidth = 600` y preloader retirado del DOM tras la carga.
+- Filtros: **6** Todos, **4** Completados, **2** En desarrollo.
+- Scroll hasta el final: HUD `05 · CONTACTO`, contador `05 / 05`, relleno de ruta `100%`.
+- `prefers-reduced-motion`: preloader instantáneo, canvas en fotograma estático, navegación normal y sin errores.
+- Los 6 SVG se validaron como XML correcto (`[xml]` de PowerShell).
+- Hero compactado en alturas ≤900 px: CTA y pie visibles sin solaparse con la barra de ruta.
+- Se retiraron los badges superpuestos (número de proyecto y aviso de código privado) para evitar colisiones con el arte de las portadas; el aviso de Duelo de Gremios se movió al texto de la tarjeta.
+
 > Nota de Git: el commit `a34c8f1` ("Portafolio Creado", 5 nov 2026 15:42) contiene el sitio nuevo y ya está en `origin/Principal`. `main` sigue con el portafolio viejo (`93c45bf`).
 
 ---
@@ -131,24 +158,29 @@ ChemsLGDesu.github.io/
 ├── img/
 │   ├── favicon.svg
 │   └── projects/
-│       └── placeholder.svg
+│       ├── angel-of-the-road.svg
+│       ├── naval-warfare.svg
+│       ├── rhythm-path.svg
+│       ├── operacion-exodo.svg
+│       ├── duelo-de-gremios.svg
+│       └── what-if-peru.svg
 └── Agentes/
     ├── Cerebro/
     │   └── Bitacora_Portafolio.md   ← este archivo
     └── Promts/
         ├── Pront para el Portafolio.md
-        └── Diseño_Portafolio.md
+        ├── Diseño_Portafolio.md
+        └── DiseñoVisual.md
 ```
 
 ---
 
 ## 7. Pendientes / por confirmar
 
-1. **URL real de Upwork** (reemplazar el enlace genérico).
-2. **Confirmar con el autor** los estados de Duelo de Gremios y Aventura Narrativa (el brief de rediseño los da como 2 en desarrollo / 4 completados).
-3. **Capturas reales** de los proyectos (hoy son placeholders SVG).
-4. **Commitear el workflow y desplegar con GitHub Actions** (ver sección 8).
-5. Opcional: revisar textos de cada proyecto para que coincidan exactamente con el portafolio deseado.
+1. **Commit y push** del rediseño interactivo (hoy todo está sin commitear) y **desplegar con GitHub Actions** (ver sección 8).
+2. **Capturas reales** de los proyectos: hoy hay 6 SVG animados únicos, listos para sustituirse por `.gif`/`.png` reales sin tocar el layout.
+3. Opcional: revisar textos de cada proyecto para que coincidan exactamente con el portafolio deseado.
+4. Opcional: cambiar `DiseñoVisual.md` por capturas o video del recorrido en la documentación.
 
 ---
 
@@ -185,7 +217,7 @@ No se usa `/#/`: es una página estática sin router. Los enlaces internos son a
 Servidor local (Python de Inkscape):
 
 ```powershell
-& "C:\Program Files\Inkscape\bin\python.exe" -m http.server 8123 --bind 127.0.0.1 --directory "C:\Users\Alumno\Documents\GitHub\ChemsLGDesu.github.io"
+& "C:\Program Files\Inkscape\bin\python.exe" -m http.server 8123 --bind 127.0.0.1 --directory "C:\Users\James\Videos\TECSUP\GitHubDesktop\ChemsLGDesu.github.io"
 ```
 
 - **Link local:** http://127.0.0.1:8123/
@@ -195,7 +227,7 @@ Validar de nuevo:
 
 ```powershell
 node --check js/script.js
-& "C:\Program Files\Inkscape\bin\python.exe" "C:\Users\Alumno\AppData\Local\Temp\opencode\validate_site.py"
+# Abrir index.html en Chrome y revisar consola; el sitio no tiene dependencias externas.
 ```
 
 ---

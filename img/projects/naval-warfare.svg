@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 375" width="600" height="375" role="img" aria-label="Naval Warfare: radar sonar animado con barrido, coordenadas y silueta de flota">
+  <defs>
+    <radialGradient id="sea" cx=".5" cy=".5" r=".75">
+      <stop offset="0" stop-color="#081A24"/>
+      <stop offset=".55" stop-color="#071219"/>
+      <stop offset="1" stop-color="#06090D"/>
+    </radialGradient>
+    <radialGradient id="scope" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#0A2C3A"/>
+      <stop offset=".7" stop-color="#07202B"/>
+      <stop offset="1" stop-color="#051218"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".72">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="375" fill="url(#sea)"/>
+
+  <!-- retícula de fondo -->
+  <g stroke="#38BDF8" stroke-opacity=".06" stroke-width="1">
+    <path d="M0 75h600M0 150h600M0 225h600M0 300h600"/>
+    <path d="M100 0v375M200 0v375M300 0v375M400 0v375M500 0v375"/>
+  </g>
+
+  <!-- scope radar -->
+  <g transform="translate(210 196)">
+    <circle r="128" fill="url(#scope)" stroke="#38BDF8" stroke-opacity=".3"/>
+    <circle r="128" fill="none" stroke="#38BDF8" stroke-opacity=".22"/>
+    <circle r="94" fill="none" stroke="#38BDF8" stroke-opacity=".18"/>
+    <circle r="60" fill="none" stroke="#38BDF8" stroke-opacity=".16"/>
+    <circle r="28" fill="none" stroke="#38BDF8" stroke-opacity=".14"/>
+    <g stroke="#38BDF8" stroke-opacity=".16">
+      <path d="M-128 0h256M0 -128v256"/>
+      <path d="M-90 -90L90 90M-90 90L90 -90" stroke-opacity=".1"/>
+    </g>
+
+    <!-- barrido -->
+    <g class="sweep">
+      <path d="M0 0 L128 0 A128 128 0 0 0 90 -90 Z" fill="url(#sweep)">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
+      </path>
+      <line x1="0" y1="0" x2="128" y2="0" stroke="#7DD8FF" stroke-opacity=".8" stroke-width="1.4">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
+      </line>
+    </g>
+
+    <!-- blips -->
+    <g>
+      <circle cx="66" cy="-42" r="3.4" fill="#7DD8FF">
+        <animate attributeName="opacity" values=".15;1;.15" dur="5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-72" cy="-34" r="2.6" fill="#7DD8FF">
+        <animate attributeName="opacity" values=".1;.9;.1" dur="5s" begin="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-38" cy="82" r="2.2" fill="#E5B567">
+        <animate attributeName="opacity" values=".1;.95;.1" dur="5s" begin="3.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="92" cy="58" r="2.8" fill="#E5B567">
+        <animate attributeName="opacity" values=".1;.9;.1" dur="5s" begin="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M66 -42l6 -6h10" fill="none" stroke="#7DD8FF" stroke-opacity=".35"/>
+    </g>
+    <circle r="4" fill="#E5B567"/>
+    <circle r="8" fill="none" stroke="#E5B567" stroke-opacity=".4">
+      <animate attributeName="r" values="6;16;6" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values=".5;0;.5" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- panel de telemetría -->
+  <g font-family="'Cascadia Code', Consolas, monospace">
+    <text x="382" y="46" font-size="11" fill="#E5B567" letter-spacing="3">NAVAL / WARFARE</text>
+    <text x="382" y="64" font-size="8" fill="#7C8794" letter-spacing="1.6">FLOTA · PACÍFICO SUR</text>
+    <path d="M382 74h186" stroke="#38BDF8" stroke-opacity=".25"/>
+
+    <g font-size="8" fill="#7C8794" letter-spacing="1.4">
+      <text x="382" y="98">LAT</text>
+      <text x="382" y="124">LON</text>
+      <text x="382" y="150">RUMBO</text>
+      <text x="382" y="176">SONAR</text>
+      <text x="382" y="202">ESTADO</text>
+    </g>
+    <g font-size="10" fill="#DCE6EF" letter-spacing="1.2">
+      <text x="452" y="98">12°02′S</text>
+      <text x="452" y="124">77°01′W</text>
+      <text x="452" y="150">245°</text>
+      <text x="452" y="176" fill="#7DD8FF">ACTIVO</text>
+      <text x="452" y="202" fill="#9BF0C8">EN CURSO</text>
+    </g>
+
+    <!-- firma de flota -->
+    <g transform="translate(382 232)" stroke="#E5B567" stroke-opacity=".7" fill="none" stroke-width="1.2">
+      <path d="M0 28h150l-12 12H14z" fill="#E5B567" fill-opacity=".12"/>
+      <path d="M30 28V14h22v14M72 28V8h26v20"/>
+      <path d="M69 8v-6M101 8v-6"/>
+      <path d="M0 44h174" stroke-opacity=".3" stroke-dasharray="3 5"/>
+      <path d="M16 52h134" stroke-opacity=".2" stroke-dasharray="2 6"/>
+    </g>
+
+    <g font-size="7" fill="#7C8794" letter-spacing="1.2">
+      <text x="382" y="330">CONTACTOS</text>
+      <text x="382" y="346" font-size="14" fill="#E5B567">04</text>
+      <text x="448" y="330">AMENAZA</text>
+      <text x="448" y="346" font-size="14" fill="#7DD8FF">BAJA</text>
+    </g>
+  </g>
+
+  <rect width="600" height="375" fill="url(#vig)"/>
+  <rect x=".5" y=".5" width="599" height="374" fill="none" stroke="#38BDF8" stroke-opacity=".18"/>
+</svg>

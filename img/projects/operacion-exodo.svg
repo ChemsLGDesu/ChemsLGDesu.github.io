@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 375" width="600" height="375" role="img" aria-label="Operación Éxodo: mapa táctico topográfico con rutas de extracción, objetivos y telemetría">
+  <defs>
+    <linearGradient id="mapbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0D0C"/>
+      <stop offset=".55" stop-color="#0A0C10"/>
+      <stop offset="1" stop-color="#0E0C0A"/>
+    </linearGradient>
+    <radialGradient id="hot" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E5B567" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#E5B567" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".72">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".74"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="375" fill="url(#mapbg)"/>
+
+  <!-- retícula -->
+  <g stroke="#E5B567" stroke-opacity=".07">
+    <path d="M0 50h600M0 100h600M0 150h600M0 200h600M0 250h600M0 300h600M0 350h600"/>
+    <path d="M50 0v375M100 0v375M150 0v375M200 0v375M250 0v375M300 0v375M350 0v375M400 0v375M450 0v375M500 0v375M550 0v375"/>
+  </g>
+
+  <!-- curvas topográficas -->
+  <g fill="none" stroke="#38BDF8" stroke-opacity=".2" stroke-width="1">
+    <path d="M-20 96 C70 40 150 66 196 118 S276 206 354 196 470 118 540 132 620 176 640 150"/>
+    <path d="M-20 126 C70 70 146 94 190 146 S274 232 352 222 468 148 538 162 620 204 640 180" stroke-opacity=".15"/>
+    <path d="M-20 158 C66 104 140 124 184 176 S272 260 348 250 462 180 532 194 620 232 640 210" stroke-opacity=".11"/>
+    <path d="M-20 258 C60 224 134 240 180 276 S272 330 352 318 470 272 544 284 620 312 640 298" stroke-opacity=".13"/>
+    <path d="M-20 300 C58 268 130 282 176 314 S272 360 352 350 470 312 544 322 620 348 640 336" stroke-opacity=".09"/>
+  </g>
+  <g fill="none" stroke="#E5B567" stroke-opacity=".16" stroke-width="1">
+    <ellipse cx="150" cy="120" rx="52" ry="30"/>
+    <ellipse cx="150" cy="120" rx="34" ry="18"/>
+    <ellipse cx="452" cy="238" rx="60" ry="34"/>
+    <ellipse cx="452" cy="238" rx="38" ry="20" stroke-opacity=".1"/>
+  </g>
+
+  <!-- zona caliente -->
+  <circle cx="452" cy="238" r="70" fill="url(#hot)"/>
+
+  <!-- rutas de extracción -->
+  <g fill="none" stroke-linecap="round">
+    <path id="routeA" d="M92 306 C160 286 186 236 246 214 S338 186 402 154 452 132 498 104"
+      stroke="#E5B567" stroke-opacity=".85" stroke-width="1.8" stroke-dasharray="7 6">
+      <animate attributeName="stroke-dashoffset" values="0;-52" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M92 306 C160 286 186 236 246 214 S338 186 402 154 452 132 498 104"
+      stroke="#E5B567" stroke-opacity=".14" stroke-width="7"/>
+    <path d="M130 344 C206 332 246 292 300 286 S386 306 442 276 492 244 528 238"
+      stroke="#38BDF8" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="4 7">
+      <animate attributeName="stroke-dashoffset" values="0;44" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- marcadores de objetivo -->
+  <g font-family="'Cascadia Code', Consolas, monospace">
+    <g transform="translate(92 306)">
+      <circle r="13" fill="rgba(229,181,103,.12)" stroke="#E5B567" stroke-opacity=".7"/>
+      <circle r="4" fill="#E5B567"/>
+      <circle r="13" fill="none" stroke="#E5B567" stroke-opacity=".45">
+        <animate attributeName="r" values="13;26;13" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values=".5;0;.5" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="0" y="32" font-size="7" fill="#C9D2DC" text-anchor="middle" letter-spacing="1.2">ALFA</text>
+    </g>
+
+    <g transform="translate(498 104)">
+      <path d="M0 -14 L14 7 L-14 7 Z" fill="rgba(229,181,103,.16)" stroke="#E5B567"/>
+      <circle r="2.5" fill="#F3CC8B"/>
+      <text x="0" y="-20" font-size="7" fill="#E5B567" text-anchor="middle" letter-spacing="1.2">EXTRAER</text>
+    </g>
+
+    <g transform="translate(300 286)">
+      <rect x="-10" y="-10" width="20" height="20" fill="rgba(56,189,248,.14)" stroke="#38BDF8" transform="rotate(45)"/>
+      <text x="0" y="30" font-size="7" fill="#7DD8FF" text-anchor="middle" letter-spacing="1.2">PUNTO B</text>
+    </g>
+
+    <g transform="translate(452 238)">
+      <circle r="6" fill="none" stroke="#E5B567" stroke-opacity=".8" stroke-dasharray="3 3">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M-4 4 L4 -4 M-4 -4 L4 4" stroke="#E5B567" stroke-opacity=".9"/>
+      <text x="0" y="-16" font-size="7" fill="#E5B567" text-anchor="middle" letter-spacing="1.2">HOSTIL</text>
+    </g>
+
+    <g transform="translate(528 238)">
+      <circle r="4" fill="#38BDF8"/>
+      <text x="0" y="20" font-size="7" fill="#7DD8FF" text-anchor="middle" letter-spacing="1.2">SALIDA</text>
+    </g>
+  </g>
+
+  <!-- HUD -->
+  <g font-family="'Cascadia Code', Consolas, monospace">
+    <text x="300" y="42" font-size="11" fill="#E5B567" letter-spacing="3" text-anchor="middle">OPERACIÓN / ÉXODO</text>
+    <text x="300" y="60" font-size="8" fill="#7C8794" letter-spacing="1.6" text-anchor="middle">MAPA TÁCTICO — ZONA 3</text>
+
+    <g transform="translate(430 30)">
+      <rect width="136" height="52" fill="rgba(8,8,10,.6)" stroke="#E5B567" stroke-opacity=".25"/>
+      <text x="10" y="16" font-size="7" fill="#7C8794" letter-spacing="1.2">TIEMPO RESTANTE</text>
+      <text x="10" y="38" font-size="16" fill="#E5B567" letter-spacing="1">04:12<tspan font-size="8" fill="#7C8794" dx="3">MIN</tspan></text>
+      <circle cx="120" cy="30" r="4" fill="#E5B567">
+        <animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <g font-size="8" fill="#7C8794" letter-spacing="1.4">
+      <text x="34" y="352">UNIDADES</text>
+      <text x="100" y="352" font-size="11" fill="#F3F1EA">06 / 08</text>
+      <text x="176" y="352">RUTA</text>
+      <text x="212" y="352" font-size="11" fill="#9BF0C8">DESPEJADA</text>
+      <text x="440" y="352">EXTRACCIÓN</text>
+      <text x="516" y="352" font-size="11" fill="#E5B567">T-04:12</text>
+    </g>
+  </g>
+
+  <rect width="600" height="375" fill="url(#vig)"/>
+  <rect x=".5" y=".5" width="599" height="374" fill="none" stroke="#E5B567" stroke-opacity=".18"/>
+</svg>
