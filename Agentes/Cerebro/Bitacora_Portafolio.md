@@ -2,7 +2,7 @@
 
 **Última actualización:** 3 de diciembre de 2026
 **Ruta del proyecto:** `C:\Users\James\Videos\TECSUP\GitHubDesktop\ChemsLGDesu.github.io`
-**Estado general:** ajustes finales de navegación y escena fija implementados y validados en navegador. Pendiente commit, push y despliegue en GitHub Pages.
+**Estado general:** recorrido 3D con monumentos por estación y fichas GDD por proyecto implementados y validados en navegador. Pendiente commit, push y despliegue en GitHub Pages.
 
 ---
 
@@ -13,7 +13,7 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 - **Stack:** HTML5 semántico + CSS3 + JavaScript vanilla. Sin frameworks ni CDN: el recorrido 3D se dibuja en Canvas 2D con proyección en perspectiva propia.
 - **Diseño:** experiencia de estudio de videojuegos: preloader «Partida.», HUD split-flap, túnel wireframe ámbar/cian controlado por scroll, paneles técnicos y portadas SVG animadas.
 - **Ruta de 5 estaciones:** `01 INICIO` → `02 HABILIDADES` → `03 PROYECTOS` → `04 ARQUITECTURA` → `05 CONTACTO`, sincronizada con la barra fija inferior.
-- **Brief de referencia vigente:** `Agentes/Promts/DiseñoFinal.md` (ajustes finales de navegación y escena fija, 3 dic 2026). Los briefs anteriores (`Pront para el Portafolio.md`, `Diseño_Portafolio.md`, `DiseñoVisual.md`) quedan documentados en la cronología.
+- **Brief de referencia vigente:** `Agentes/Promts/Entorno3D.md` (entorno 3D por estaciones + fichas GDD, 3 dic 2026). El brief anterior inmediato es `Agentes/Promts/DiseñoFinal.md` (navegación y escena fija); los anteriores (`Pront para el Portafolio.md`, `Diseño_Portafolio.md`, `DiseñoVisual.md`) quedan documentados en la cronología.
 
 ---
 
@@ -26,6 +26,8 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 | Portadas | 6 SVG animados únicos (`img/projects/*.svg`) | Reemplazan el placeholder repetido; el `<img>` se puede cambiar por un `.gif`/`.png` real sin tocar el layout. |
 | Estados | 4 completados + 2 en desarrollo | El brief de rediseño (3 dic 2026) confirma esta distribución. |
 | Upwork | Enlace real al perfil freelance | Se proporcionó la URL: `https://www.upwork.com/freelancers/~0150d627432b9f35e4`. |
+| GDD | Vista de documento a pantalla completa con ruta hash `#/proyecto/<slug>` | Permite enlazar cada ficha y volver a la estación `03` sin recargar ni perder el estado del canvas. |
+| Monumentos | Cinco geometrías wireframe propias por estación | Portal (`01`), torres (`02`), puente central (`03`), cúpula (`04`) y faro (`05`) refuerzan la lectura de cada parada y respetan el reparto izquierda/derecha del brief. |
 
 ---
 
@@ -90,6 +92,17 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 9. **Proyectos y contacto:** el panel de proyectos muestra las 6 tarjetas en una columna con scroll propio y portadas visibles. El tablero de contacto reduce su fondo oscuro, mantiene tarjetas/enlaces reales y el footer se trasladó dentro de la estación `05` para que no tape el contenido al final del recorrido.
 10. **Responsive:** por debajo de `900px` las estaciones pasan a una columna, los monumentos se ocultan, el contenido usa el scroll de la propia etapa y se conserva `scrollWidth === clientWidth`.
 11. **Estado:** cambios en `index.html`, `css/style.css`, `js/script.js` y esta bitácora. **Sin commit ni push en esta sesión.**
+
+### 3 de diciembre de 2026 — Entorno 3D por estaciones y fichas GDD
+
+1. **Lectura del brief** `Agentes/Promts/Entorno3D.md` y revisión del recorrido existente antes de modificar la escena.
+2. **Monumentos por estación:** se sustituyeron los marcos genéricos del canvas por cinco geometrías wireframe dibujadas con la misma proyección en perspectiva: portal de entrada a la derecha en `01`, conjunto de torres a la izquierda en `02`, puente central en `03`, cúpula a la derecha en `04` y faro a la izquierda en `05`. Cada una aparece con fundido según la distancia y responde al parallax del puntero.
+3. **Fichas GDD:** cada tarjeta conserva `REPOSITORIO ↗` y añade `VER ESPECIFICACIONES / GDD →`; la portada y el título también abren la ficha. El dropdown de `03 PROYECTOS` enlaza directamente a la ficha correspondiente.
+4. **Vista GDD:** overlay fijo con barra propia (`← VOLVER AL RECORRIDO`), fondo de rejilla técnica y documento desplazable. Incluye encabezado con número, estado, título, rol, stack y botón de repositorio, portada 16:9 y las cuatro secciones `01 // DE QUÉ TRATA`, `02 // MECÁNICAS PRINCIPALES`, `03 // JUGABILIDAD Y LOOP DE JUEGO` y `04 // ARQUITECTURA Y MI APORTE TÉCNICO`.
+5. **Datos de las 6 fichas:** se redactó `PROJECT_GDD` con concepto, mecánicas, loop y aporte técnico para cada proyecto, reutilizando roles, estados, stacks y enlaces reales. Duelo de Gremios muestra `CÓDIGO PRIVADO · DEMO BAJO CONSULTA` con su arquitectura UGS.
+6. **Ruta hash:** `#/proyecto/<slug>` abre la ficha (también en enlaces profundos), `Escape` y `← VOLVER` cierran, y el retorno lleva a la estación `03` sin recargar ni reiniciar el canvas. Se gestionan `popstate`, `hashchange`, bloqueo de scroll, `inert` del contenido de fondo, trampa de foco y restauración del foco al disparador.
+7. **Responsive:** por debajo de `900px` el documento pasa a una columna, la barra compacta sus etiquetas y el ancho se mantiene en `scrollWidth === clientWidth`; las portadas SVG se muestran completas en el visor 16:9.
+8. **Estado:** cambios en `index.html`, `css/style.css`, `js/script.js`, los 6 SVG y esta bitácora. **Sin commit ni push en esta sesión.**
 
 ---
 
@@ -164,6 +177,20 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 - Footer integrado en la estación `05`: no aparece superpuesto al final del scroll de página.
 - Enlaces internos `#project-01…06` y las 6 portadas SVG existen; los enlaces externos conservan `target="_blank" rel="noopener noreferrer"`.
 
+### Verificación del entorno 3D y GDD (3 dic 2026)
+
+- `node --check js/script.js` → **OK**; CSS con **529 llaves** abre/cierra balanceadas.
+- Chrome DevTools Protocol (headless, `file://`), consola y excepciones: **0 errores** en escritorio, tablet y móvil.
+- Sin overflow horizontal: `scrollWidth === clientWidth` en **1440×900** (`1440/1440`), **1024×768** (`1024/1024`) y **390×844** (`390/390`).
+- Las 5 estaciones activan su etapa fija y el estado de viaje oculta el contenido entre estaciones; el HUD de ruta avanza `0% → 25% → 50% → 75% → 100%`.
+- **6 botones GDD** y **6 portadas** abren su ficha; títulos también son enlaces `#/proyecto/<slug>`.
+- Ficha `01`: hash `#/proyecto/angel-of-the-road`, 4 secciones, portada SVG y repositorio correcto; cierre con `← VOLVER` devuelve `#proyectos` y la estación `03` sin recargar.
+- Dropdown: `04 Operación Éxodo` abre su GDD directamente y cierra el menú (`aria-expanded="false"`, `visibility: hidden`).
+- `Escape` cierra la ficha; enlace profundo a `#/proyecto/rhythm-path` abre la ficha con la estación `03` ya posicionada; `history.back()` regresa sin recargar.
+- Móvil `390×844`: ficha `05 Duelo de Gremios` abre con el aviso de código privado, 4 secciones y ancho de documento igual al viewport.
+- `prefers-reduced-motion`: la ficha abre igual y sin errores.
+- Capturas revisadas: `l-desktop-inicio/proyectos/arquitectura/contacto/travel`, `k-desktop-gdd-01/04`, `k-desktop-gdd-deeplink`, `k-mobile-gdd-05`, `m-mobile-inicio/proyectos/contacto`, `m-tablet-gdd` y `m-reduced-gdd`.
+
 > Nota de Git: el commit `a34c8f1` ("Portafolio Creado", 5 nov 2026 15:42) contiene el sitio nuevo y ya está en `origin/Principal`. `main` sigue con el portafolio viejo (`93c45bf`).
 
 ---
@@ -194,6 +221,7 @@ ChemsLGDesu.github.io/
     ├── Cerebro/
     │   └── Bitacora_Portafolio.md   ← este archivo
     └── Promts/
+        ├── Entorno3D.md
         └── DiseñoFinal.md
 ```
 
@@ -203,8 +231,9 @@ ChemsLGDesu.github.io/
 
 1. **Commit y push** de los ajustes finales (hoy todo está sin commitear) y **desplegar con GitHub Actions** (ver sección 8).
 2. **Capturas reales** de los proyectos: hoy hay 6 SVG animados únicos, listos para sustituirse por `.gif`/`.png` reales sin tocar el layout.
-3. Opcional: revisar textos de cada proyecto para que coincidan exactamente con el portafolio deseado.
+3. Revisar los textos de las 6 fichas GDD y de cada proyecto para que coincidan exactamente con el portafolio deseado; los datos viven en `PROJECT_GDD` (`js/script.js`).
 4. Opcional: añadir capturas o video del recorrido final a la documentación.
+5. Comprobar en el dominio publicado que los enlaces profundos `#/proyecto/<slug>` abren la ficha correcta (GitHub Pages sirve el mismo `index.html`).
 
 ---
 
@@ -261,4 +290,5 @@ node --check js/script.js
 1. Leer esta bitácora antes de tocar código.
 2. Revisar la lista de pendientes de la sección 7.
 3. Si se agregan capturas: guardarlas en `img/projects/` y actualizar los `<img>` de `index.html`.
-4. Registrar aquí cada cambio nuevo con su fecha, para no perder el hilo.
+4. Si se edita una ficha GDD: actualizar `PROJECT_GDD` en `js/script.js` y mantener las cuatro secciones y la ruta `#/proyecto/<slug>`.
+5. Registrar aquí cada cambio nuevo con su fecha, para no perder el hilo.

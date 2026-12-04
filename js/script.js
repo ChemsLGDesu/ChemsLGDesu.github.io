@@ -7,6 +7,10 @@
 (function () {
   'use strict';
 
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.getElementById('header');
   const nav = document.getElementById('nav');
@@ -30,6 +34,137 @@
   const projectsMenu = document.getElementById('projectsMenu');
   const projectsDrop = projectsToggle ? projectsToggle.closest('.nav__item--drop') : null;
   const projectsPane = document.getElementById('projectsPane');
+
+  /* ── Datos del GDD por proyecto ─────────────────────── */
+
+  const PROJECT_GDD = {
+    'angel-of-the-road': {
+      num: '01',
+      title: 'The Angel of The Road',
+      subtitle: '',
+      status: 'done',
+      statusLabel: 'COMPLETADO',
+      role: 'Game Designer & UI Designer',
+      repo: 'https://github.com/ChemsLGDesu/TheAngelOfTheRoad',
+      cover: 'img/projects/angel-of-the-road.svg',
+      coverAlt: 'Portada de The Angel of The Road: carretera wireframe y HUD de velocidad',
+      stack: ['Unity', 'Game Design', 'UI Design', 'Narrativa 2D'],
+      concept: 'Juego 2D en el que un ángel guardián acompaña a Luna, una niña sonámbula, durante un trayecto nocturno. El jugador no controla a la niña: modifica el entorno para que llegue sana y salva, apartando obstáculos del camino y administrando un medidor de despertar que cambia el ritmo de la partida.',
+      mechanics: [
+        'Arrastrar y despejar obstáculos del camino antes de que Luna los alcance.',
+        'Medidor de despertar: cada manipulación del entorno altera el estado de la niña.',
+        'Protección indirecta: el ángel guía modificando el escenario, no moviendo a Luna.',
+        'Lectura de trayectoria y anticipación de riesgos en un recorrido continuo.'
+      ],
+      loop: 'El jugador observa el tramo que viene, identifica los obstáculos que bloquean la ruta de Luna y los arrastra fuera de su camino. Cada acción consume o estabiliza el medidor de despertar; si el medidor se desborda, el estado de la partida cambia. La progresión se apoya en la anticipación: limpiar el camino con margen suficiente y decidir qué obstáculos ignorar para no romper el equilibrio.',
+      architecture: 'Mi aporte se centró en el diseño de juego y la interfaz: definición de las mecánicas de arrastre y del medidor de despertar, flujo de pantallas, jerarquía de la información en el HUD y una UI que acompaña la narrativa sin tapar la acción. El trabajo se documentó como sistema de reglas y estados para que la implementación en Unity mantuviera una lectura clara del objetivo en todo momento.'
+    },
+    'naval-warfare': {
+      num: '02',
+      title: 'Naval Warfare',
+      subtitle: '',
+      status: 'done',
+      statusLabel: 'COMPLETADO',
+      role: 'Programador & Game Developer',
+      repo: 'https://github.com/Diego27SEN/NavalWarfare-PFINAL3CICLO-JDF',
+      cover: 'img/projects/naval-warfare.svg',
+      coverAlt: 'Portada de Naval Warfare: radar sonar con barrido y silueta de flota',
+      stack: ['Unity', 'C#', 'Gameplay', 'Object Pooling'],
+      concept: 'Combate naval 3D en Unity. El núcleo enfrenta al jugador con el cálculo de trayectorias de cañones y la lectura del movimiento de la flota, apoyándose en feedback visual y sonoro para que cada disparo se entienda.',
+      mechanics: [
+        'Predicción de trayectoria de cañones para anticipar el punto de impacto.',
+        'Sistemas de disparo con feedback visual y sonoro inmediato.',
+        'Object Pooling para proyectiles y efectos sin picos de rendimiento.',
+        'Gestión de objetivos y lectura del espacio de combate en 3D.'
+      ],
+      loop: 'El jugador detecta un objetivo, ajusta la predicción de tiro y dispara. El impacto se comunica de inmediato con efectos y sonido; el fallo también deja información para corregir la siguiente solución. El combate alterna observación, corrección y disparo, con la flota en movimiento como variable principal.',
+      architecture: 'Programación en C# sobre Unity: lógica de gameplay modular, cálculo de trayectorias, sistemas de proyectiles con Object Pooling y separación entre simulación y presentación para que el feedback visual y sonoro se conecte sin acoplar el núcleo. Estructuras preparadas para añadir tipos de cañón y comportamientos sin reescribir el sistema.'
+    },
+    'rhythm-path': {
+      num: '03',
+      title: 'RhythmPath',
+      subtitle: '',
+      status: 'wip',
+      statusLabel: 'EN DESARROLLO',
+      role: 'Creador & Programador C#',
+      repo: 'https://github.com/ChemsLGDesu/RhythmPath',
+      cover: 'img/projects/rhythm-path.svg',
+      coverAlt: 'Portada de RhythmPath: espectro musical, carriles de ritmo y pulsos por BPM',
+      stack: ['Unity 6', 'C#', 'Audio Sync', 'UGS', 'UI'],
+      concept: 'Juego de ritmo arcade 2D en Unity 6 con cuatro carriles. La partida se construye alrededor de la sincronización precisa entre la música y las notas, usando el reloj de audio del motor como referencia para evitar que la lectura visual se desfase.',
+      mechanics: [
+        'Cuatro carriles con notas sincronizadas al BPM de cada pista.',
+        'Sincronización por AudioSettings.dspTime para evitar deriva respecto al reloj visual.',
+        'Sistema de puntuación y feedback por precisión de impacto.',
+        'Leaderboards con Unity Gaming Services.'
+      ],
+      loop: 'Cada pista presenta una secuencia de notas que el jugador debe leer y ejecutar al ritmo. El sistema compara el instante del input con el instante musical y devuelve una calificación inmediata; la puntuación y la racha empujan a repetir para mejorar la precisión. La progresión depende de la memoria rítmica y de la consistencia, no de la velocidad bruta.',
+      architecture: 'Arquitectura en C# para Unity 6: separación entre chart, reloj de audio y capa de presentación; lectura de eventos musicales basada en AudioSettings.dspTime; sistema de puntuación desacoplado de la UI e integración de UGS Leaderboards. La estructura permite añadir pistas y dificultades sin tocar el núcleo de sincronización.'
+    },
+    'operacion-exodo': {
+      num: '04',
+      title: 'Operación Éxodo',
+      subtitle: '',
+      status: 'done',
+      statusLabel: 'COMPLETADO',
+      role: 'Contribuidor / Game Developer',
+      repo: 'https://github.com/Diego27SEN/OPERACIONEXODO',
+      cover: 'img/projects/operacion-exodo.svg',
+      coverAlt: 'Portada de Operación Éxodo: mapa táctico topográfico y rutas de extracción',
+      stack: ['Unreal Engine 5', 'Blueprints', 'Gameplay', 'UI'],
+      concept: 'Acción y supervivencia en 3D sobre Unreal Engine 5. El jugador opera en un entorno hostil, gestiona recursos y rescata supervivientes mientras mantiene el control de su estado físico.',
+      mechanics: [
+        'Sistemas de armas y apuntado.',
+        'Salud y estamina como recursos de supervivencia.',
+        'Rescate de supervivientes y objetivos secundarios.',
+        'UI de estado y lectura de misión.'
+      ],
+      loop: 'El jugador explora el entorno, identifica amenazas y objetivos, administra salud y estamina y decide cuándo enfrentar o evitar un combate. El rescate de supervivientes añade una capa de prioridad: cada decisión consume recursos y modifica el margen para completar la misión.',
+      architecture: 'Contribución como Game Developer en Unreal Engine 5: implementación de sistemas de armas, apuntado, salud/estamina y rescate de supervivientes, además de la UI asociada. Trabajo coordinado con el equipo, con código modular y responsabilidades separadas para integrar las piezas sin bloquear el avance de otras áreas.'
+    },
+    'duelo-de-gremios': {
+      num: '05',
+      title: 'Duelo de Gremios',
+      subtitle: '',
+      status: 'wip',
+      statusLabel: 'EN DESARROLLO',
+      role: 'Creador & Game Developer',
+      repo: null,
+      cover: 'img/projects/duelo-de-gremios.svg',
+      coverAlt: 'Portada de Duelo de Gremios: tablero táctico isométrico con nodos y conexión cloud',
+      stack: ['Unity', 'UGS', 'Cloud Save', 'Cloud Code', 'Matchmaking', 'UI Toolkit'],
+      concept: 'RPG táctico 2D asíncrono con un duelo de piedra-papel-tijera entre Guerrero, Mago y Asesino. Las partidas se resuelven por turnos y la arquitectura está pensada para sostener el estado entre sesiones.',
+      mechanics: [
+        'Combate asíncrono por turnos entre tres clases con ventajas cruzadas.',
+        'Selección de gremio y composición de equipo.',
+        'Persistencia de progreso con Cloud Save.',
+        'Emparejamiento y lógica de servidor con Unity Gaming Services.'
+      ],
+      loop: 'El jugador elige su gremio, prepara una formación y resuelve turnos contra el oponente. Cada clase tiene una relación de ventaja con las otras dos, de modo que la decisión importa antes y durante el combate. El estado se conserva entre sesiones y el emparejamiento busca rivales compatibles; el resultado alimenta la progresión del gremio.',
+      architecture: 'Arquitectura en Unity con UI Toolkit para la capa de presentación y Unity Gaming Services para el estado online: Cloud Save, Cloud Code y Matchmaking. La lógica de combate se separa de la UI y de los servicios para poder probar reglas de forma aislada. El código es privado; la demo se comparte bajo consulta.'
+    },
+    'what-if-peru': {
+      num: '06',
+      title: 'What If Perú',
+      subtitle: '(Aventura Narrativa Histórica)',
+      status: 'done',
+      statusLabel: 'COMPLETADO',
+      role: 'Game Designer & UI Developer',
+      repo: 'https://github.com/juanperalta-wq/what-if',
+      cover: 'img/projects/what-if-peru.svg',
+      coverAlt: 'Portada de What If Perú: árbol de decisiones ramificado con conexiones luminosas',
+      stack: ['Unity', 'ScriptableObjects', 'UI Toolkit', 'Narrativa'],
+      concept: 'Aventura narrativa histórica ambientada en la Guerra del Pacífico. El jugador toma decisiones en puntos clave y observa cómo se ramifica la historia; cada nodo abre o cierra caminos.',
+      mechanics: [
+        'Árboles de decisión con nodos y ramificaciones.',
+        'Decisiones con consecuencias narrativas persistentes.',
+        'Interfaz de lectura y navegación entre escenas.',
+        'Contenido histórico como base de las rutas.'
+      ],
+      loop: 'El jugador lee una situación histórica, elige una respuesta y avanza por la rama correspondiente. Las decisiones anteriores condicionan las opciones disponibles y el tono del relato. La repetición invita a explorar rutas alternativas y a comparar consecuencias.',
+      architecture: 'Diseño de la estructura narrativa y de la interfaz: árboles de decisión implementados con ScriptableObjects, separación entre contenido y presentación, y pantallas construidas con UI Toolkit. El objetivo fue que el autor pudiera ampliar ramas y textos sin tocar la lógica de navegación.'
+    }
+  };
 
   let activeIndex = 0;
   let anchorsCache = [];
@@ -325,20 +460,6 @@
         projectsToggle.focus();
       }
     });
-
-    if (projectsMenu) {
-      projectsMenu.querySelectorAll('a[data-project]').forEach(link => {
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          const id = link.dataset.project;
-          link.blur();
-          setProjectsMenu(false);
-          setMenu(false);
-          goToStation(2);
-          window.setTimeout(() => focusProject(id), reduceMotion.matches ? 0 : 650);
-        });
-      });
-    }
   }
 
   document.querySelectorAll('.project-index [data-project]').forEach(button => {
@@ -347,6 +468,223 @@
       window.setTimeout(() => focusProject(button.dataset.project), reduceMotion.matches ? 0 : 650);
     });
   });
+
+  /* ── GDD por proyecto (vista completa + ruta hash) ──── */
+
+  const gdd = document.getElementById('gdd');
+  const gddDoc = document.getElementById('gddDoc');
+  const gddScroll = document.getElementById('gddScroll');
+  const gddBack = document.getElementById('gddBack');
+  const gddBarNum = document.getElementById('gddBarNum');
+  const mainEl = document.getElementById('main');
+  const journeyEl = document.getElementById('journey');
+
+  let gddOpenSlug = null;
+  let gddTrigger = null;
+
+  function gddSlugFromHash() {
+    const match = window.location.hash.match(/^#\/proyecto\/([a-z0-9-]+)$/i);
+    return match ? match[1].toLowerCase() : null;
+  }
+
+  function setGddInert(on) {
+    [mainEl, header, journeyEl].forEach(el => {
+      if (!el) return;
+      if (on) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
+  }
+
+  function jumpToProjects() {
+    measureAnchors();
+    const top = anchorsCache[2];
+    if (top != null) window.scrollTo({ top: top, behavior: 'auto' });
+    updateScrollUI();
+  }
+
+  function replaceHash(hash) {
+    try {
+      window.history.replaceState(null, '', hash);
+    } catch (error) {
+      window.location.hash = hash;
+    }
+  }
+
+  function renderGDD(data) {
+    if (!gddDoc) return;
+    const repoAction = data.repo
+      ? '<a class="btn btn--primary" href="' + data.repo + '" target="_blank" rel="noopener noreferrer">ABRIR REPOSITORIO EN GITHUB <span aria-hidden="true">↗</span></a>'
+      : '<span class="gdd__private">▣ CÓDIGO PRIVADO · DEMO BAJO CONSULTA</span>';
+    const subtitle = data.subtitle ? ' <span class="gdd__subtitle">' + data.subtitle + '</span>' : '';
+
+    gddDoc.innerHTML =
+      '<header class="gdd__head">' +
+        '<div class="gdd__head-main">' +
+          '<p class="gdd__eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>FICHA TÉCNICA · GDD</p>' +
+          '<div class="gdd__title-row">' +
+            '<span class="gdd__num" aria-hidden="true">' + data.num + '</span>' +
+            '<h1 class="gdd__title" id="gddTitle" tabindex="-1">' + data.title + subtitle + '</h1>' +
+          '</div>' +
+          '<p class="gdd__role">ROL · <b>' + data.role + '</b></p>' +
+          '<ul class="gdd__stack">' + data.stack.map(item => '<li>' + item + '</li>').join('') + '</ul>' +
+          '<div class="gdd__actions">' + repoAction +
+            '<button class="btn btn--ghost" type="button" data-gdd-back>← VOLVER AL RECORRIDO</button>' +
+          '</div>' +
+        '</div>' +
+        '<aside class="gdd__meta" aria-label="Ficha del proyecto">' +
+          '<div><span>ESTADO</span><b class="gdd__status gdd__status--' + data.status + '">' + data.statusLabel + '</b></div>' +
+          '<div><span>NÚMERO</span><b>' + data.num + ' / 06</b></div>' +
+          '<div><span>ROL</span><b>' + data.role + '</b></div>' +
+          '<div><span>STACK</span><b>' + data.stack.join(' · ') + '</b></div>' +
+        '</aside>' +
+      '</header>' +
+      '<figure class="gdd__cover">' +
+        '<img src="' + data.cover + '" alt="' + data.coverAlt + '" width="1200" height="675" loading="eager">' +
+        '<figcaption><span>VISOR PRINCIPAL</span><span>' + data.num + ' · ' + data.title + '</span></figcaption>' +
+      '</figure>' +
+      '<div class="gdd__sections">' +
+        '<section class="gdd__section">' +
+          '<h2><span>01</span> // DE QUÉ TRATA</h2>' +
+          '<div><p>' + data.concept + '</p></div>' +
+        '</section>' +
+        '<section class="gdd__section">' +
+          '<h2><span>02</span> // MECÁNICAS PRINCIPALES</h2>' +
+          '<div><ul>' + data.mechanics.map(item => '<li>' + item + '</li>').join('') + '</ul></div>' +
+        '</section>' +
+        '<section class="gdd__section">' +
+          '<h2><span>03</span> // JUGABILIDAD Y LOOP DE JUEGO</h2>' +
+          '<div><p>' + data.loop + '</p></div>' +
+        '</section>' +
+        '<section class="gdd__section">' +
+          '<h2><span>04</span> // ARQUITECTURA Y MI APORTE TÉCNICO</h2>' +
+          '<div><p>' + data.architecture + '</p></div>' +
+        '</section>' +
+      '</div>' +
+      '<footer class="gdd__foot">' +
+        '<p>DOCUMENTO TÉCNICO · ' + data.title.toUpperCase() + ' · JG-2026</p>' +
+        '<button class="btn btn--underline" type="button" data-gdd-back>← VOLVER AL RECORRIDO</button>' +
+      '</footer>';
+  }
+
+  function openProjectGDD(slug, options) {
+    const opts = options || {};
+    const data = PROJECT_GDD[slug];
+    if (!data || !gdd) return;
+    if (gddOpenSlug === slug && gdd.classList.contains('is-open')) return;
+
+    if (!opts.fromRoute && window.location.hash !== '#/proyecto/' + slug) {
+      try {
+        window.history.pushState({ gdd: slug }, '', '#/proyecto/' + slug);
+      } catch (error) {
+        window.location.hash = '#/proyecto/' + slug;
+      }
+    }
+
+    gddOpenSlug = slug;
+    gddTrigger = opts.trigger || null;
+    renderGDD(data);
+    if (gddBarNum) gddBarNum.textContent = data.num;
+
+    jumpToProjects();
+    document.body.classList.add('is-gdd-open');
+    setGddInert(true);
+
+    gdd.hidden = false;
+    gdd.setAttribute('aria-hidden', 'false');
+    gdd.classList.add('is-open');
+    if (gddScroll) gddScroll.scrollTop = 0;
+
+    window.requestAnimationFrame(() => {
+      if (gddBack) gddBack.focus({ preventScroll: true });
+    });
+  }
+
+  function closeProjectGDD() {
+    if (!gddOpenSlug) return;
+    gddOpenSlug = null;
+
+    document.body.classList.remove('is-gdd-open');
+    setGddInert(false);
+    if (gdd) {
+      gdd.classList.remove('is-open');
+      gdd.setAttribute('aria-hidden', 'true');
+      window.setTimeout(() => {
+        if (!gddOpenSlug) gdd.hidden = true;
+      }, 320);
+    }
+
+    jumpToProjects();
+    replaceHash('#proyectos');
+
+    const target = gddTrigger && !gddTrigger.closest('.nav__drop') && document.contains(gddTrigger)
+      ? gddTrigger
+      : projectsToggle;
+    gddTrigger = null;
+    if (target) {
+      window.requestAnimationFrame(() => target.focus({ preventScroll: true }));
+    }
+  }
+
+  function syncGddRoute() {
+    const slug = gddSlugFromHash();
+    if (slug && PROJECT_GDD[slug]) {
+      openProjectGDD(slug, { fromRoute: true });
+    } else if (gddOpenSlug) {
+      closeProjectGDD();
+    }
+  }
+
+  document.addEventListener('click', event => {
+    const back = event.target.closest('[data-gdd-back]');
+    if (back) {
+      event.preventDefault();
+      closeProjectGDD();
+      return;
+    }
+    const trigger = event.target.closest('[data-gdd]');
+    if (!trigger) return;
+    event.preventDefault();
+    setProjectsMenu(false);
+    setMenu(false);
+    openProjectGDD(trigger.dataset.gdd, { trigger: trigger });
+  });
+
+  if (gddBack) {
+    gddBack.addEventListener('click', () => closeProjectGDD());
+  }
+
+  if (gdd) {
+    gdd.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeProjectGDD();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusables = Array.from(gdd.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && gddOpenSlug) {
+      event.preventDefault();
+      closeProjectGDD();
+    }
+  });
+
+  window.addEventListener('popstate', syncGddRoute);
+  window.addEventListener('hashchange', syncGddRoute);
 
   /* ── Reloj de Lima ───────────────────────────────────── */
 
@@ -467,6 +805,7 @@
 
   measureAnchors();
   updateScrollUI();
+  syncGddRoute();
 
   /* HUD split-flap inicial */
   window.requestAnimationFrame(() => {
@@ -866,7 +1205,260 @@
     }
   }
 
-  function drawStations() {
+  /* ── Monumentos wireframe por estación ──────────────── */
+
+  function drawTowerBox(cx, gy, cz, w, h, d, rgb, f) {
+    const a = 0.035 + 0.24 * f;
+    const base = [
+      project(cx - w, gy, cz - d), project(cx + w, gy, cz - d),
+      project(cx + w, gy, cz + d), project(cx - w, gy, cz + d)
+    ];
+    const top = [
+      project(cx - w, gy + h, cz - d), project(cx + w, gy + h, cz - d),
+      project(cx + w, gy + h, cz + d), project(cx - w, gy + h, cz + d)
+    ];
+    for (let i = 0; i < 4; i += 1) {
+      line(base[i], base[(i + 1) % 4], rgb, a * 0.5, 0.7);
+      line(top[i], top[(i + 1) % 4], rgb, a, 0.8);
+      line(base[i], top[i], rgb, a * 0.8, 0.7);
+    }
+    for (let ring = 1; ring <= 2; ring += 1) {
+      const yy = gy + (h * ring) / 3;
+      const rr = [
+        project(cx - w, yy, cz - d), project(cx + w, yy, cz - d),
+        project(cx + w, yy, cz + d), project(cx - w, yy, cz + d)
+      ];
+      for (let i = 0; i < 4; i += 1) line(rr[i], rr[(i + 1) % 4], rgb, a * 0.3, 0.55);
+    }
+  }
+
+  function drawPortal(cx, cz, f) {
+    const gy = pathY(cz) - 2.9;
+    const rgb = '229,181,103';
+    const a = 0.06 + 0.3 * f;
+    const w = 3.4;
+    const leg = 6.8;
+    const r = w * 0.85;
+    const zf = cz - 1.6;
+
+    const l0 = project(cx - w, gy, zf);
+    const l1 = project(cx - w, gy + leg, zf);
+    const r0 = project(cx + w, gy, zf);
+    const r1 = project(cx + w, gy + leg, zf);
+    line(l0, l1, rgb, a, 1);
+    line(r0, r1, rgb, a, 1);
+
+    let prev = null;
+    for (let i = 0; i <= 20; i += 1) {
+      const ang = Math.PI - (Math.PI * i) / 20;
+      const p = project(cx + Math.cos(ang) * r, gy + leg + Math.sin(ang) * r, zf);
+      if (prev && p) line(prev, p, rgb, a * 1.1, 1.1);
+      prev = p;
+    }
+
+    prev = null;
+    for (let i = 0; i <= 20; i += 1) {
+      const ang = Math.PI - (Math.PI * i) / 20;
+      const p = project(cx + Math.cos(ang) * r * 0.76, gy + leg + Math.sin(ang) * r * 0.76, zf);
+      if (prev && p) line(prev, p, '56,189,248', a * 0.55, 0.7);
+      prev = p;
+    }
+
+    const back = cz + 1.8;
+    const bl0 = project(cx - w, gy, back);
+    const bl1 = project(cx - w, gy + leg, back);
+    const br0 = project(cx + w, gy, back);
+    const br1 = project(cx + w, gy + leg, back);
+    line(bl0, bl1, rgb, a * 0.55, 0.7);
+    line(br0, br1, rgb, a * 0.55, 0.7);
+    line(l0, bl0, rgb, a * 0.4, 0.6);
+    line(l1, bl1, rgb, a * 0.4, 0.6);
+    line(r0, br0, rgb, a * 0.4, 0.6);
+    line(r1, br1, rgb, a * 0.4, 0.6);
+    line(project(cx - w * 1.6, gy, zf), project(cx + w * 1.6, gy, zf), '56,189,248', a * 0.35, 0.6);
+
+    const c = project(cx, gy + leg + r, zf);
+    if (c) {
+      ctx.fillStyle = 'rgba(229,181,103,' + (0.55 * f).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, Math.max(1, 2.4 * f), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawTowerCluster(cx, cz, f) {
+    const gy = pathY(cz) - 2.9;
+    const defs = [
+      { dx: 0, dz: 0, w: 1.7, h: 9.5, d: 1.7, rgb: '229,181,103' },
+      { dx: -3.4, dz: 2.6, w: 1.15, h: 6.4, d: 1.15, rgb: '56,189,248' },
+      { dx: 3.1, dz: -2.4, w: 1.25, h: 7.6, d: 1.25, rgb: '56,189,248' }
+    ];
+    defs.forEach(t => {
+      drawTowerBox(cx + t.dx, gy, cz + t.dz, t.w, t.h, t.d, t.rgb, f);
+    });
+    const tops = defs.map(t => project(cx + t.dx, gy + t.h + 0.4, cz + t.dz));
+    line(tops[0], tops[1], '56,189,248', 0.08 + 0.22 * f, 0.6);
+    line(tops[1], tops[2], '56,189,248', 0.08 + 0.22 * f, 0.6);
+    line(tops[2], tops[0], '56,189,248', 0.08 + 0.22 * f, 0.6);
+    if (tops[0]) {
+      ctx.fillStyle = 'rgba(229,181,103,' + (0.5 * f).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(tops[0].x, tops[0].y, Math.max(1, 2.2 * f), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawBridgeStation(cz, f) {
+    const gy = pathY(cz) - 2.9;
+    const cx = pathX(cz);
+    const span = 8.6;
+    const deckY = gy + 6.6;
+    const topY = gy + 11.2;
+    const a = 0.07 + 0.3 * f;
+
+    line(project(cx - span, deckY, cz), project(cx + span, deckY, cz), '229,181,103', a, 1.1);
+    line(project(cx - span, deckY, cz - 1.8), project(cx + span, deckY, cz - 1.8), '229,181,103', a * 0.55, 0.8);
+    line(project(cx - span, deckY, cz + 1.8), project(cx + span, deckY, cz + 1.8), '229,181,103', a * 0.55, 0.8);
+    line(project(cx - span, gy, cz), project(cx - span, topY, cz), '56,189,248', a * 0.85, 0.9);
+    line(project(cx + span, gy, cz), project(cx + span, topY, cz), '56,189,248', a * 0.85, 0.9);
+    line(project(cx - span, topY, cz), project(cx + span, topY, cz), '229,181,103', a * 1.15, 1.1);
+
+    for (let i = 0; i <= 10; i += 1) {
+      const u = i / 10;
+      const px = cx - span + span * 2 * u;
+      const sag = Math.sin(u * Math.PI) * 2.2;
+      line(project(px, topY, cz), project(px, deckY + 1.1 - sag, cz), '56,189,248', a * 0.45, 0.6);
+    }
+
+    const gw = 3.2;
+    const gh = 4.4;
+    const gz = cz - 0.4;
+    const g0 = project(cx - gw, deckY, gz);
+    const g1 = project(cx - gw, deckY + gh, gz);
+    const g2 = project(cx + gw, deckY + gh, gz);
+    const g3 = project(cx + gw, deckY, gz);
+    line(g0, g1, '229,181,103', a * 0.9, 0.9);
+    line(g1, g2, '229,181,103', a * 0.9, 0.9);
+    line(g2, g3, '229,181,103', a * 0.9, 0.9);
+    line(g0, g2, '56,189,248', a * 0.3, 0.6);
+    line(g3, g1, '56,189,248', a * 0.3, 0.6);
+
+    const c = project(cx, topY + 0.8, cz);
+    if (c) {
+      ctx.fillStyle = 'rgba(229,181,103,' + (0.55 * f).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, Math.max(1, 2.6 * f), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawDome(cx, cz, f) {
+    const gy = pathY(cz) - 2.9;
+    const r = 4.8;
+    const h = 5.2;
+    const a = 0.055 + 0.25 * f;
+
+    let prev = null;
+    for (let i = 0; i <= 24; i += 1) {
+      const ang = (i / 24) * Math.PI * 2;
+      const p = project(cx + Math.cos(ang) * r, gy, cz + Math.sin(ang) * r);
+      if (prev && p) line(prev, p, '229,181,103', a, 0.8);
+      prev = p;
+    }
+
+    for (let k = 1; k <= 3; k += 1) {
+      const phi = (k / 4) * (Math.PI / 2);
+      const rr = r * Math.cos(phi);
+      const yy = gy + h * Math.sin(phi);
+      prev = null;
+      for (let i = 0; i <= 24; i += 1) {
+        const ang = (i / 24) * Math.PI * 2;
+        const p = project(cx + Math.cos(ang) * rr, yy, cz + Math.sin(ang) * rr);
+        if (prev && p) line(prev, p, '229,181,103', a * 0.55, 0.6);
+        prev = p;
+      }
+    }
+
+    for (let m = 0; m < 6; m += 1) {
+      const ang = (m / 6) * Math.PI * 2;
+      prev = null;
+      for (let i = 0; i <= 12; i += 1) {
+        const phi = (i / 12) * (Math.PI / 2);
+        const p = project(cx + Math.cos(ang) * r * Math.cos(phi), gy + h * Math.sin(phi), cz + Math.sin(ang) * r * Math.cos(phi));
+        if (prev && p) line(prev, p, '56,189,248', a * 0.45, 0.6);
+        prev = p;
+      }
+    }
+
+    const c = project(cx, gy + h, cz);
+    if (c) {
+      ctx.fillStyle = 'rgba(56,189,248,' + (0.4 * f).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, Math.max(1, 2 * f), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawLighthouse(cx, cz, f) {
+    const gy = pathY(cz) - 2.9;
+    const h = 12.2;
+    const rBase = 2.2;
+    const rTop = 1;
+    const a = 0.07 + 0.3 * f;
+
+    [0, 0.45, 0.82, 1].forEach(u => {
+      const rr = rBase + (rTop - rBase) * u;
+      const yy = gy + h * u;
+      let prev = null;
+      for (let i = 0; i <= 16; i += 1) {
+        const ang = (i / 16) * Math.PI * 2;
+        const p = project(cx + Math.cos(ang) * rr, yy, cz + Math.sin(ang) * rr);
+        if (prev && p) line(prev, p, '229,181,103', a, 0.7);
+        prev = p;
+      }
+    });
+
+    for (let i = 0; i < 8; i += 1) {
+      const ang = (i / 8) * Math.PI * 2;
+      line(
+        project(cx + Math.cos(ang) * rBase, gy, cz + Math.sin(ang) * rBase),
+        project(cx + Math.cos(ang) * rTop, gy + h, cz + Math.sin(ang) * rTop),
+        '56,189,248', a * 0.55, 0.6
+      );
+    }
+
+    const c = project(cx, gy + h + 1.3, cz);
+    if (c) {
+      const glow = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 26 * f + 8);
+      glow.addColorStop(0, 'rgba(229,181,103,' + (0.55 * f).toFixed(3) + ')');
+      glow.addColorStop(1, 'rgba(229,181,103,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, 26 * f + 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    line(c, project(cx - 14, gy + h + 2.2, cz), '229,181,103', a * 0.4, 0.6);
+    line(c, project(cx + 14, gy + h + 2.2, cz), '229,181,103', a * 0.4, 0.6);
+  }
+
+  function drawStationLabels() {
+    for (let i = 0; i < stationEls.length; i += 1) {
+      const z = i * SEG + 16;
+      const dist = z - camZ;
+      if (dist < 2 || dist > DEPTH) continue;
+      const f = fadeOf(dist);
+      if (f < 0.4 || !stationNames[i]) continue;
+      const c = project(pathX(z), pathY(z) + 9.6, z);
+      if (!c) continue;
+      ctx.font = '500 ' + Math.max(9, Math.round(13 * f)) + 'px "Cascadia Code", Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(229,181,103,' + (0.2 + 0.6 * f).toFixed(3) + ')';
+      ctx.fillText(String(i + 1).padStart(2, '0') + ' · ' + stationNames[i], c.x, c.y);
+    }
+  }
+
+  function drawMonuments() {
     for (let i = 0; i < stationEls.length; i += 1) {
       const z = i * SEG + 16;
       const dist = z - camZ;
@@ -874,36 +1466,11 @@
       const f = fadeOf(dist);
       if (f < 0.03) continue;
       const bx = pathX(z);
-      const by = pathY(z) - 0.6;
-      const w = 9.6;
-      const h = 9.4;
-
-      const p1 = project(bx - w, by, z);
-      const p2 = project(bx - w, by + h, z);
-      const p3 = project(bx + w, by + h, z);
-      const p4 = project(bx + w, by, z);
-
-      line(p1, p2, '229,181,103', 0.08 + 0.28 * f, 1);
-      line(p2, p3, '229,181,103', 0.1 + 0.34 * f, 1);
-      line(p3, p4, '229,181,103', 0.08 + 0.28 * f, 1);
-
-      const iw = w - 1.4;
-      const ih = h - 1.2;
-      const q1 = project(bx - iw, by + 0.6, z);
-      const q2 = project(bx - iw, by + ih, z);
-      const q3 = project(bx + iw, by + ih, z);
-      const q4 = project(bx + iw, by + 0.6, z);
-      line(q1, q2, '56,189,248', 0.04 + 0.18 * f, 0.7);
-      line(q2, q3, '56,189,248', 0.05 + 0.22 * f, 0.7);
-      line(q3, q4, '56,189,248', 0.04 + 0.18 * f, 0.7);
-
-      const c = project(bx, by + h + 1.1, z);
-      if (c && f > 0.1 && stationNames[i]) {
-        ctx.font = '500 ' + Math.max(9, Math.round(13 * f)) + 'px "Cascadia Code", Consolas, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(229,181,103,' + (0.2 + 0.6 * f).toFixed(3) + ')';
-        ctx.fillText(String(i + 1).padStart(2, '0') + ' · ' + stationNames[i], c.x, c.y);
-      }
+      if (i === 0) drawPortal(bx + 7.5, z, f);
+      else if (i === 1) drawTowerCluster(bx - 9.5, z, f);
+      else if (i === 2) drawBridgeStation(z, f);
+      else if (i === 3) drawDome(bx + 8.5, z, f);
+      else if (i === 4) drawLighthouse(bx - 8.5, z, f);
     }
   }
 
@@ -955,8 +1522,9 @@
     drawRail(t);
     drawStructures();
     drawArches();
+    drawMonuments();
     drawParticles(t);
-    drawStations();
+    drawStationLabels();
   }
 
   /* ── Bucle y eventos ─────────────────────────────────── */
