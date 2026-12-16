@@ -1316,6 +1316,12 @@ body.is-traveling .scene__ghost { opacity: 0; }
   transition: transform .6s ease, opacity .6s ease;
 }
 .project:hover .project__media img:not(.project__logo) { transform: scale(1.035); opacity: 1; }
+.project-media__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .project__media::after {
   content: "";
   position: absolute;
@@ -2147,10 +2153,12 @@ body.is-gdd-open .site-header { transform: translateY(-8px); }
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
-.gdd__cover img {
+.gdd__cover img,
+.gdd__video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 .gdd__cover::after {
   content: "";

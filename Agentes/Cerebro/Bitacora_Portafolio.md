@@ -1,8 +1,8 @@
 # Bitácora del Portafolio — James Goñe
 
-**Última actualización:** 3 de diciembre de 2026
+**Última actualización:** 16 de diciembre de 2026
 **Ruta del proyecto:** `C:\Users\James\Videos\TECSUP\GitHubDesktop\ChemsLGDesu.github.io`
-**Estado general:** recorrido 3D con monumentos por estación y fichas GDD por proyecto implementados y validados en navegador. Pendiente commit, push y despliegue en GitHub Pages.
+**Estado general:** recorrido 3D con monumentos por estación, fichas GDD por proyecto y gameplay en video de The Angel of The Road integrados y validados en navegador. Pendiente commit, push y despliegue en GitHub Pages.
 
 ---
 
@@ -114,6 +114,22 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 6. **Logos reales:** los 6 emblemas `.webp` se muestran a `54px` sobre la esquina inferior izquierda de la portada, con fondo `#0D0E12`, borde dorado sutil y esquinas redondeadas. En la ficha GDD aparecen a `96px` junto al título, conservando la portada SVG 16:9 debajo. Se usaron los nombres reales: `Logotipo_TheAngelsOfTheRoad.webp`, `Naval_Warfare.webp`, `RhythmPath.webp`, `Operación_Éxodo.webp`, `Duelo_De_Gremios.webp` y `Logotipo_WhatIfPeru.webp`.
 7. **Estado:** cambios en `index.html`, `css/style.css`, `js/script.js` y esta bitácora; los 6 `.webp` quedan como archivos nuevos. **Sin commit ni push en esta sesión.**
 
+### 16 de diciembre de 2026 — Gameplay en video y GDD de The Angel of The Road
+
+1. **Regla de nombre:** se mantiene siempre el nombre original en inglés **The Angel of The Road** en tarjetas, fichas, metadatos y esta bitácora; no se traduce al español.
+2. **Activo de video:** se renombró la carpeta `Video` a `video` (minúsculas para GitHub Pages) y se extrajo el tramo `00:00:34`–`00:00:43` sin audio, escalado a `1280×656` y optimizado en H.264 dentro de `video/the-angel-of-the-road.mp4` (`630,435` bytes ≈ `0.60 MB`). Se eliminó el original pesado `GamePlay.mp4`.
+3. **Tarjeta 03 PROYECTOS:** la portada estática de The Angel of The Road se sustituyó por el `<video class="project-media__video">` en bucle, silenciado, `playsinline`, con `poster="img/projects/angel-of-the-road.svg"`. El logotipo se conserva superpuesto en la esquina inferior izquierda sin cubrir el centro del gameplay.
+4. **Logotipo:** se renombró `img/projects/Logotipo_TheAngelsOfTheRoad.webp` a `img/projects/Logotipo_TheAngelOfTheRoad.webp` (ruta solicitada exacta) y se actualizaron las referencias en `index.html` y `js/script.js`.
+5. **Estilos de video:** en `css/style.css` se añadió `.project-media__video` con `width: 100%; height: 100%; object-fit: cover; display: block;` y se compartió el ajuste para `.gdd__video` dentro del visor 16:9 de la ficha GDD.
+6. **Reproducción accesible:** en `js/script.js` se añadió `applyVideoMotionPolicy()`, que escucha `prefers-reduced-motion`: con movimiento reducido pausa los videos, los reinicia y retira `autoplay`; al desactivarse, reanuda la reproducción. También pausa el video del GDD al cerrar la ficha.
+7. **Visor GDD:** la ficha de The Angel of The Road usa el video como pantalla principal 16:9 (`autoplay loop muted playsinline` + póster SVG), conservando el logotipo en la cabecera, el botón al repositorio `https://github.com/ChemsLGDesu/TheAngelOfTheRoad` y las cuatro secciones actualizadas.
+8. **Contenido GDD de The Angel of The Road:**
+   - **01 // De qué trata:** juego 2D en pixel art donde encarnas a un ángel guardián que protege a Luna, niña sonámbula, por los pasillos de una mansión llena de peligros, evitando que tropiece o despierte antes de llegar a la meta.
+   - **02 // Mecánicas principales:** despeje de obstáculos en tiempo real arrastrando objetos con el ratón (patitos de hule, sillones rojos pesados), invocación de nubes puente sobre vacíos del piso y apertura de puertas cerradas que bloquean el paso.
+   - **03 // Jugabilidad y loop de juego:** avance continuo automático de Luna contra reloj (temporizador circular en el HUD), gestión del Medidor de Despertar (barra superior izquierda con retrato reactivo) y progreso por niveles hasta la bandera de meta.
+   - **04 // Mi aporte (Game Designer & UI Designer):** diseño del loop de interacción con ratón, curva de dificultad combinando obstáculos por tramo, tutorial visual integrado en el escenario (flechas e íconos contextuales de clic) y diseño completo de la interfaz HUD en pixel art.
+9. **Estado:** cambios en `index.html`, `css/style.css`, `js/script.js`, `video/the-angel-of-the-road.mp4`, el logotipo renombrado y esta bitácora. **Sin commit ni push en esta sesión.**
+
 ---
 
 ## 4. Estado de los proyectos
@@ -213,6 +229,21 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 - Sin overflow horizontal: `scrollWidth === clientWidth` en **1440×900**, **1440×805**, **1024×768**, **390×844** y en las fichas GDD.
 - Las 6 fichas mantienen `hash`, 4 secciones, portada SVG, logo junto al título y botón de repositorio o aviso privado.
 
+### Verificación del video y GDD de The Angel of The Road (16 dic 2026)
+
+- `node --check js/script.js` → **OK**; CSS con **550 llaves** abre/cierra balanceadas.
+- `video/the-angel-of-the-road.mp4`: **HTTP 200** en petición directa (`Content-Type: video/mp4`, `630,435` bytes), con carga en navegador vía `Range` (`206 Partial Content`) y sin errores de decodificación (`videoWidth 1280`, `videoHeight 656`, `readyState 4`).
+- Chrome DevTools Protocol (headless) en **1440×900**:
+  - `scrollWidth === clientWidth` (`1425/1425` en recorrido y `1440/1440` con GDD abierto).
+  - Video de tarjeta y video GDD cargan, están silenciados, en bucle y reproduciéndose (`paused: false`).
+  - Sin errores de consola, excepciones ni entradas de log.
+  - Ficha `#/proyecto/angel-of-the-road`: 4 secciones con el contenido real, visor 16:9 (`1056×594`, ratio `1.778`), logotipo cargado (`40×50`) y enlace de repositorio correcto.
+- Chrome DevTools Protocol (headless) en **390×844**:
+  - `scrollWidth === clientWidth` (`390/390`) en recorrido y dentro del documento GDD (`390/390`).
+  - Visor GDD `354×199` dentro del viewport (`left 18`, `right 372`, `vw 390`), sin desborde horizontal.
+- `prefers-reduced-motion: reduce`: el video de la tarjeta y el del GDD quedan pausados (`paused: true`) y sin atributo `autoplay`; sin errores de consola.
+- Logotipo `img/projects/Logotipo_TheAngelOfTheRoad.webp` y póster `img/projects/angel-of-the-road.svg` responden **HTTP 200**. No se modificó el HTML fuera de la tarjeta/activos indicados ni se tradujo el nombre del juego.
+
 > Nota de Git: el commit `a34c8f1` ("Portafolio Creado", 5 nov 2026 15:42) contiene el sitio nuevo y ya está en `origin/Principal`. `main` sigue con el portafolio viejo (`93c45bf`).
 
 ---
@@ -239,12 +270,14 @@ ChemsLGDesu.github.io/
 │       ├── operacion-exodo.svg
 │       ├── duelo-de-gremios.svg
 │       ├── what-if-peru.svg
-│       ├── Logotipo_TheAngelsOfTheRoad.webp
+│       ├── Logotipo_TheAngelOfTheRoad.webp
 │       ├── Naval_Warfare.webp
 │       ├── RhythmPath.webp
 │       ├── Operación_Éxodo.webp
 │       ├── Duelo_De_Gremios.webp
 │       └── Logotipo_WhatIfPeru.webp
+├── video/
+│   └── the-angel-of-the-road.mp4
 └── Agentes/
     ├── Cerebro/
     │   └── Bitacora_Portafolio.md   ← este archivo

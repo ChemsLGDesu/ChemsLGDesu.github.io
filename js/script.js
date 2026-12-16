@@ -48,17 +48,18 @@
       repo: 'https://github.com/ChemsLGDesu/TheAngelOfTheRoad',
       cover: 'img/projects/angel-of-the-road.svg',
       coverAlt: 'Portada de The Angel of The Road: carretera wireframe y HUD de velocidad',
-      logo: 'img/projects/Logotipo_TheAngelsOfTheRoad.webp',
-      stack: ['Unity', 'Game Design', 'UI Design', 'Narrativa 2D'],
-      concept: 'Juego 2D en el que un ángel guardián acompaña a Luna, una niña sonámbula, durante un trayecto nocturno. El jugador no controla a la niña: modifica el entorno para que llegue sana y salva, apartando obstáculos del camino y administrando un medidor de despertar que cambia el ritmo de la partida.',
+      logo: 'img/projects/Logotipo_TheAngelOfTheRoad.webp',
+      video: 'video/the-angel-of-the-road.mp4',
+      stack: ['Unity', 'Game Design', 'UI Design', 'Pixel Art'],
+      concept: 'Juego 2D en pixel art donde encarnas a un ángel guardián encargado de proteger a Luna, una niña que camina sonámbula por los pasillos de una mansión llena de peligros, evitando que tropiece o despierte antes de llegar a la meta.',
       mechanics: [
-        'Arrastrar y despejar obstáculos del camino antes de que Luna los alcance.',
-        'Medidor de despertar: cada manipulación del entorno altera el estado de la niña.',
-        'Protección indirecta: el ángel guía modificando el escenario, no moviendo a Luna.',
-        'Lectura de trayectoria y anticipación de riesgos en un recorrido continuo.'
+        'Despeje de obstáculos en tiempo real arrastrando objetos con el ratón: patitos de hule y sillones rojos pesados.',
+        'Invocación de nubes puente sobre los vacíos del piso.',
+        'Apertura de puertas cerradas que bloquean el paso.'
       ],
-      loop: 'El jugador observa el tramo que viene, identifica los obstáculos que bloquean la ruta de Luna y los arrastra fuera de su camino. Cada acción consume o estabiliza el medidor de despertar; si el medidor se desborda, el estado de la partida cambia. La progresión se apoya en la anticipación: limpiar el camino con margen suficiente y decidir qué obstáculos ignorar para no romper el equilibrio.',
-      architecture: 'Mi aporte se centró en el diseño de juego y la interfaz: definición de las mecánicas de arrastre y del medidor de despertar, flujo de pantallas, jerarquía de la información en el HUD y una UI que acompaña la narrativa sin tapar la acción. El trabajo se documentó como sistema de reglas y estados para que la implementación en Unity mantuviera una lectura clara del objetivo en todo momento.'
+      loop: 'Avance continuo automático de Luna contra reloj (temporizador circular en el HUD), gestión del Medidor de Despertar (barra superior izquierda con retrato reactivo) y progreso por niveles hasta la bandera de meta.',
+      architecture: 'Diseño del loop de interacción con ratón, curva de dificultad combinando obstáculos por tramo, tutorial visual integrado en el escenario (flechas e íconos contextuales de clic) y diseño completo de la interfaz HUD en pixel art.',
+      section4Title: 'MI APORTE (GAME DESIGNER &amp; UI DESIGNER)'
     },
     'naval-warfare': {
       num: '02',
@@ -614,6 +615,26 @@
     }
   }
 
+  function applyVideoMotionPolicy() {
+    const videos = document.querySelectorAll('.project-media__video, .gdd__video');
+    videos.forEach(video => {
+      video.muted = true;
+      if (reduceMotion.matches) {
+        video.autoplay = false;
+        video.removeAttribute('autoplay');
+        video.pause();
+        if (video.currentTime !== 0) {
+          try { video.currentTime = 0; } catch (error) { /* metadatos aún no listos */ }
+        }
+      } else {
+        video.autoplay = true;
+        video.setAttribute('autoplay', '');
+        const playback = video.play();
+        if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+      }
+    });
+  }
+
   function renderGDD(data) {
     if (!gddDoc) return;
     const repoAction = data.repo
@@ -623,6 +644,9 @@
     const logo = data.logo
       ? '<img class="gdd__logo" src="' + data.logo + '" alt="Logotipo de ' + data.title + '" width="96" height="96" loading="eager">'
       : '';
+    const coverMedia = data.video
+      ? '<video class="gdd__video" src="' + data.video + '" poster="' + data.cover + '" aria-label="' + data.coverAlt + '" autoplay loop muted playsinline preload="metadata"></video>'
+      : '<img src="' + data.cover + '" alt="' + data.coverAlt + '" width="1200" height="675" loading="eager">';
 
     gddDoc.innerHTML =
       '<header class="gdd__head">' +
@@ -646,7 +670,7 @@
         '</aside>' +
       '</header>' +
       '<figure class="gdd__cover">' +
-        '<img src="' + data.cover + '" alt="' + data.coverAlt + '" width="1200" height="675" loading="eager">' +
+        coverMedia +
         '<figcaption><span>VISOR PRINCIPAL</span><span>' + data.num + ' · ' + data.title + '</span></figcaption>' +
       '</figure>' +
       '<div class="gdd__sections">' +
@@ -663,7 +687,7 @@
           '<div><p>' + data.loop + '</p></div>' +
         '</section>' +
         '<section class="gdd__section">' +
-          '<h2><span>04</span> // ARQUITECTURA Y MI APORTE TÉCNICO</h2>' +
+          '<h2><span>04</span> // ' + (data.section4Title || 'ARQUITECTURA Y MI APORTE TÉCNICO') + '</h2>' +
           '<div><p>' + data.architecture + '</p></div>' +
         '</section>' +
       '</div>' +
@@ -671,6 +695,7 @@
         '<p>DOCUMENTO TÉCNICO · ' + data.title.toUpperCase() + ' · JG-2026</p>' +
         '<button class="btn btn--underline" type="button" data-gdd-back>← VOLVER AL RECORRIDO</button>' +
       '</footer>';
+    applyVideoMotionPolicy();
   }
 
   function openProjectGDD(slug, options) {
@@ -715,6 +740,8 @@
     document.body.classList.remove('is-gdd-open');
     setGddInert(false);
     if (gdd) {
+      const gddVideo = gdd.querySelector('.gdd__video');
+      if (gddVideo) gddVideo.pause();
       gdd.classList.remove('is-open');
       gdd.setAttribute('aria-hidden', 'true');
       window.setTimeout(() => {
@@ -940,6 +967,13 @@
   if (year) year.textContent = new Date().getFullYear();
 
   /* ── Init de interfaz ────────────────────────────────── */
+
+  applyVideoMotionPolicy();
+  if (typeof reduceMotion.addEventListener === 'function') {
+    reduceMotion.addEventListener('change', applyVideoMotionPolicy);
+  } else if (typeof reduceMotion.addListener === 'function') {
+    reduceMotion.addListener(applyVideoMotionPolicy);
+  }
 
   measureAnchors();
   updateScrollUI();
