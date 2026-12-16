@@ -137,6 +137,15 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 3. **Ajuste compacto de tarjetas:** en el media query de portátiles (`min-width: 1061px` y `max-height: 900px`) se compactaron paddings, gaps, tipografía de botones/tags/especificaciones, cabecera del panel y padding del visor para que la tarjeta completa (portada 16:9 incluida) siga cabiendo dentro del scroller sin cortarse por abajo.
 4. **Estado:** cambios en `css/style.css` y esta bitácora. **Sin commit ni push en esta sesión.**
 
+### 16 de diciembre de 2026 — Corrección definitiva de encuadre de `<video>`
+
+1. **Inventario de videos:** hay exactamente dos `<video>` en el proyecto: `video.project-media__video` dentro de `a.project__media` en `index.html` (tarjeta de The Angel of The Road) y `video.gdd__video` dentro de `figure.gdd__cover` generado por `renderGDD()` en `js/script.js` (visor GDD).
+2. **Regla definitiva al final de `css/style.css`:** se agregó el bloque con prioridad final para `.project-media video`, `.project-media__video`, `.gdd-media video`, `.gdd-viewer video` y `video`:
+   `width: 100% !important; height: auto !important; max-height: 75vh; object-fit: contain !important; display: block; background: #08080A;`
+   La regla global `video` cubre también `.gdd__video` y cualquier video futuro dentro de proyectos/GDD.
+3. **Resultado:** ambos videos adoptan `object-fit: contain` y `height: auto`, por lo que el cuadro se muestra completo sin recortar el HUD superior ni los botones de los bordes.
+4. **Estado:** cambio en `css/style.css` (al final del archivo) y esta bitácora. **Sin commit ni push en esta sesión.**
+
 ---
 
 ## 4. Estado de los proyectos
@@ -259,6 +268,15 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
 - **GDD a 1440×900:** `.gdd__cover` mide `1056×594` (ratio `1.78`, `16/9`, `max-height: 70vh`), el video `object-fit: contain` muestra el cuadro completo (`1054×540.18`) sin recortar HUD ni bordes.
 - **390×844:** tarjeta `314×176.63` (`16/9`) con video `contain` (`314×160.93` visible completo); GDD `354×199.13` (`16/9`) con video `contain` (`352×180.4`). `scrollWidth === clientWidth` (`390/390`) y documento GDD `390/390`, sin desborde horizontal.
 - Sin errores de consola, excepciones ni logs en ninguna de las vistas comprobadas. Logotipo y botón de repositorio intactos.
+
+### Verificación de la regla definitiva de video (16 dic 2026)
+
+- CSS con **563 llaves** abre/cierra balanceadas; `node --check js/script.js` → **OK**.
+- **1440×900:** tarjeta `.project__media` `640.88×360.48` (`16/9`) y video `640.88×328.44` con relación intrínseca `1280/656` completa (`object-fit: contain`, sin recorte); tarjeta completa (`547.77px`) dentro del scroller (`652px`, `cardVisibleFully: true`).
+- **1440×805:** tarjeta completa (`547.77px`) dentro del visor (`563px`, `cardVisibleFully: true`).
+- **GDD a 1440×900:** `.gdd__cover` `1056×594` (`16/9`) y video `1054×540.17` completo con `object-fit: contain`, sin recortar HUD superior ni botones laterales.
+- **390×844:** tarjeta `314×176.63` con video `314×160.92`; GDD `354×199.13` con video `352×180.39`; ambos `contain` y sin desborde horizontal (`390/390`).
+- Sin errores de consola, excepciones ni logs.
 
 > Nota de Git: el commit `a34c8f1` ("Portafolio Creado", 5 nov 2026 15:42) contiene el sitio nuevo y ya está en `origin/Principal`. `main` sigue con el portafolio viejo (`93c45bf`).
 

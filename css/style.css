@@ -2699,3 +2699,17 @@ body.is-gdd-open .site-header { transform: translateY(-8px); }
   .hud__scan, .hero__scroll i::after { display: none; }
   .project:hover, .skill:hover, .principle:hover, .btn:hover, .ticket:hover { transform: none; }
 }
+
+/* Encuadre definitivo de videos de proyectos y GDD: prioridad sobre cualquier regla previa */
+.project-media video,
+.project-media__video,
+.gdd-media video,
+.gdd-viewer video,
+video {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 75vh;
+  object-fit: contain !important;
+  display: block;
+  background: #08080A;
+}
