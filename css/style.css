@@ -1301,10 +1301,12 @@ body.is-traveling .scene__ghost { opacity: 0; }
 .project__media {
   position: relative;
   display: block;
-  aspect-ratio: 2.6 / 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
-  background: #0A0A0D;
+  background: #08080A;
   color: inherit;
   text-decoration: none;
 }
@@ -1319,7 +1321,7 @@ body.is-traveling .scene__ghost { opacity: 0; }
 .project-media__video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 .project__media::after {
@@ -2147,18 +2149,27 @@ body.is-gdd-open .site-header { transform: translateY(-8px); }
 
 .gdd__cover {
   position: relative;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
   margin: 34px 0 0;
   border: 1px solid var(--border);
-  background: #0A0A0D;
+  background: #08080A;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
-.gdd__cover img,
-.gdd__video {
+.gdd__cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+.gdd__video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #08080A;
 }
 .gdd__cover::after {
   content: "";
@@ -2661,6 +2672,19 @@ body.is-gdd-open .site-header { transform: translateY(-8px); }
   .hero__role { margin-bottom: 10px; }
   .hero__lead { margin-bottom: 18px; line-height: 1.6; }
   .hero__foot { padding-top: 10px; }
+
+  /* Tarjetas compactas para que la portada 16:9 quepa completa en el visor */
+  .projects-pane { padding: 14px 16px; }
+  .projects-pane__head { padding-bottom: 7px; margin-bottom: 8px; }
+  .projects-pane .projects { gap: 10px; }
+  .project__body { gap: 4px; padding: 10px 14px 11px; }
+  .project__title { font-size: clamp(1.04rem, 1.35vw, 1.2rem); }
+  .project__text { font-size: .78rem; line-height: 1.4; }
+  .project__btn { min-height: 34px; padding: 7px 12px; font-size: .75rem; }
+  .tags--sm li { padding: 4px 7px; font-size: .48rem; }
+  .project__specs > div { padding: 6px 10px; }
+  .project__specs dt { margin-bottom: 3px; font-size: .48rem; }
+  .project__specs dd { font-size: .56rem; line-height: 1.35; }
 }
 
 @media (prefers-reduced-motion: reduce) {

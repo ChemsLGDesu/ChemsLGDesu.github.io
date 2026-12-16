@@ -130,6 +130,13 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
    - **04 // Mi aporte (Game Designer & UI Designer):** diseño del loop de interacción con ratón, curva de dificultad combinando obstáculos por tramo, tutorial visual integrado en el escenario (flechas e íconos contextuales de clic) y diseño completo de la interfaz HUD en pixel art.
 9. **Estado:** cambios en `index.html`, `css/style.css`, `js/script.js`, `video/the-angel-of-the-road.mp4`, el logotipo renombrado y esta bitácora. **Sin commit ni push en esta sesión.**
 
+### 16 de diciembre de 2026 — Encuadre completo 16:9 del gameplay de The Angel of The Road
+
+1. **Visor principal del GDD:** `.gdd__cover` ahora usa `aspect-ratio: 16 / 9; width: 100%; height: auto; max-height: 70vh; background: #08080A;`. `.gdd__video` pasó a `width: 100%; height: 100%; object-fit: contain; display: block;` para mostrar el cuadro completo del gameplay sin recortar el HUD superior ni los bordes laterales.
+2. **Tarjeta de 03 PROYECTOS:** `.project__media` pasó de `2.6 / 1` a `aspect-ratio: 16 / 9; width: 100%; height: auto; background: #08080A;` y `.project-media__video` usa `object-fit: contain` con `width: 100%; height: 100%`.
+3. **Ajuste compacto de tarjetas:** en el media query de portátiles (`min-width: 1061px` y `max-height: 900px`) se compactaron paddings, gaps, tipografía de botones/tags/especificaciones, cabecera del panel y padding del visor para que la tarjeta completa (portada 16:9 incluida) siga cabiendo dentro del scroller sin cortarse por abajo.
+4. **Estado:** cambios en `css/style.css` y esta bitácora. **Sin commit ni push en esta sesión.**
+
 ---
 
 ## 4. Estado de los proyectos
@@ -243,6 +250,15 @@ Landing page estática para GitHub Pages con el perfil de **James Deyvi Goñe Lo
   - Visor GDD `354×199` dentro del viewport (`left 18`, `right 372`, `vw 390`), sin desborde horizontal.
 - `prefers-reduced-motion: reduce`: el video de la tarjeta y el del GDD quedan pausados (`paused: true`) y sin atributo `autoplay`; sin errores de consola.
 - Logotipo `img/projects/Logotipo_TheAngelOfTheRoad.webp` y póster `img/projects/angel-of-the-road.svg` responden **HTTP 200**. No se modificó el HTML fuera de la tarjeta/activos indicados ni se tradujo el nombre del juego.
+
+### Verificación del encuadre 16:9 (16 dic 2026)
+
+- `node --check js/script.js` → **OK**; CSS con **562 llaves** abre/cierra balanceadas.
+- **1440×900:** `.project__media` mide `624.88×351.48` (ratio `1.78`, `16/9`) y el video usa `object-fit: contain`; el cuadro íntegro de `1280×656` se dibuja dentro del área visible (`624.88×320.25`) sin recortes. La tarjeta completa (`547.77px`) cabe dentro del scroller (`652px`, `cardVisibleFully: true`).
+- **1440×805:** la tarjeta compacta (`547.77px`) cabe completa dentro del visor (`563px`, `cardVisibleFully: true`) sin cortar la parte inferior.
+- **GDD a 1440×900:** `.gdd__cover` mide `1056×594` (ratio `1.78`, `16/9`, `max-height: 70vh`), el video `object-fit: contain` muestra el cuadro completo (`1054×540.18`) sin recortar HUD ni bordes.
+- **390×844:** tarjeta `314×176.63` (`16/9`) con video `contain` (`314×160.93` visible completo); GDD `354×199.13` (`16/9`) con video `contain` (`352×180.4`). `scrollWidth === clientWidth` (`390/390`) y documento GDD `390/390`, sin desborde horizontal.
+- Sin errores de consola, excepciones ni logs en ninguna de las vistas comprobadas. Logotipo y botón de repositorio intactos.
 
 > Nota de Git: el commit `a34c8f1` ("Portafolio Creado", 5 nov 2026 15:42) contiene el sitio nuevo y ya está en `origin/Principal`. `main` sigue con el portafolio viejo (`93c45bf`).
 
